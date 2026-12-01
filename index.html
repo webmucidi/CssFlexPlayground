@@ -290,7 +290,7 @@ function paint(){
   const ln=(k,v,d)=>`<div class="ln${d?' dim':''}${hit===k?' hit':''}"><span class="k">${k}</span>: <span class="v">${v}</span>;</div>`;
   let c='<div>.container {</div>'+ln('display','flex',1)+['dir','wrap','jc','ai','ac'].map(k=>ln(P[k],S[k],S[k]===DEF[k])).join('')+ln('gap',S.gap+'px',S.gap===DEF.gap)+'<div>}</div>';
   items.forEach((it,i)=>{
-    const base=itCss(it,col).split(';').filter(Boolean).map(rule=>rule.split(/:(.*)/s));
+    const base=itemCss(it,col).split(';').filter(Boolean).map(rule=>{const colon=rule.indexOf(':');return [rule.slice(0,colon),rule.slice(colon+1)]});
     c+=`<div>/* Çocuk ${i+1} */</div><div>.it:nth-child(${i+1}) {</div>`;
     base.forEach(([property,value])=>{
       const isDefault=property==='order'?!it.o:property==='flex'?(it.g===0&&it.s===1&&it.b===null):property==='align-self'?it.self==='auto':false;
