@@ -109,6 +109,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--a,var(--m));out
 .sw{width:34px;height:34px;border-radius:10px;border:0;font-weight:800;color:#14183A}
 .sw.on{box-shadow:0 0 0 2px var(--pn),0 0 0 4px var(--ink)}
 .sws .ad{border:1.5px dashed var(--mut);background:transparent;color:var(--mut)}
+.flex-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.flex-option{justify-items:start;text-align:left;padding:9px;gap:4px;white-space:normal}.flex-option strong{font:700 12px Figtree,sans-serif}.flex-option code{font:500 11px "DM Mono",monospace}.flex-option small{font:500 10px/1.35 "DM Mono",monospace;color:var(--mut)}.flex-option span{font:400 11px/1.35 Figtree,sans-serif;color:var(--mut)}
 @media(max-width:640px){body{height:auto;min-height:100dvh;overflow:auto}.top{padding:10px 14px 0;align-items:flex-start;flex-direction:column;gap:8px}.top p{display:none}h1{font-size:20px}.pre{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 0 3px}.pre button{white-space:nowrap;padding:4px 10px}.wrap{display:flex;flex-direction:column;padding:8px 12px 12px;gap:10px;min-height:0}.left{flex:none}.stage{padding:44px 12px 34px 48px;height:min(48dvh,440px);min-height:280px;flex:none!important;border-radius:20px}.now{margin-top:8px;padding:12px 14px}.now p+p{display:block}.pn{height:min(72dvh,760px);min-height:560px;border-radius:20px}.ax b{display:none}.ax.v{left:-30px}.ax.h{top:-30px}.ax{font-size:11px}.tabs button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.dev.spin,.cd .ln.hit{animation:none}}
 </style>
@@ -153,8 +154,8 @@ function maxDims(){const st=document.querySelector('.stage'),c=getComputedStyle(
 function clampSZ(){const m=maxDims();SZ.w=Math.max(110,Math.min(m.w,SZ.w));SZ.h=Math.max(90,Math.min(m.h,SZ.h))}
 const isCol=()=>S.dir.startsWith('column');
 const LIM={minW:null,maxW:null,minH:null,maxH:null};
-const mk=()=>{const i=uid++;return{id:i,w:W[i%8],h:H[i%8],g:0,s:1,b:null,self:'auto',o:0,...LIM}};
-const mkS=x=>({id:uid++,g:0,s:1,b:null,self:'auto',o:0,...LIM,...x});
+const mk=()=>{const i=uid++;return{id:i,w:W[i%8],h:H[i%8],g:0,s:1,b:null,fx:null,self:'auto',o:0,...LIM}};
+const mkS=x=>({id:uid++,g:0,s:1,b:null,fx:null,self:'auto',o:0,...LIM,...x});
 function load(p={},n=4){const was=S?isCol():false;S={...DEF,...p};{const L=$('#pr').offsetWidth,c=isCol();SZ.w=(c?.5625:1)*.85*L;SZ.h=(c?1:.5625)*.85*L}uid=0;items=Array.from({length:n},mk);sel=0;hit='';tab='c';tpl=null;if(was!==isCol())spin();render()}
 function spin(sw){if(sw)[SZ.w,SZ.h]=[SZ.h,SZ.w];dev.style.setProperty('--from',isCol()?'-90deg':'90deg');dev.classList.remove('spin');void dev.offsetWidth;dev.classList.add('spin')}
 
@@ -183,9 +184,30 @@ function G(k,title,cls,tag,cur,attr='data-k',note=''){
   return A(k,title,cls,tag,cur,`<div class="chips${k==='dir'?' k2':''}${note?' dim':''}">${OPT[k].map(v=>`<button class="chip${cur===v?' on':''}" ${attr}="${k}" data-v="${v}">${mini(k,v)}<span>${v}</span></button>`).join('')}</div><p class="d">${note||DESC[k][cur]}</p>`);
 }
 const SL=(k,name,val,min,max,hint)=>A(k,name,'gm','',val,`<div class="sl"><input type="range" data-i="${k}" min="${min}" max="${max}" step="1" value="${val}" aria-label="${name}"><p>${hint}</p></div>`);
-const FL=[['initial',0,1,null],['auto',1,1,null],['1',1,1,0],['none',0,0,null],['2',2,1,0]];
-const flTxt=it=>`${it.g} ${it.s} ${it.b===null?'auto':it.b+'px'}`;
-const flMatch=it=>FL.find(f=>f[1]===it.g&&f[2]===it.s&&f[3]===it.b);
+const FL=[
+ {id:'initial',label:'Başlangıç',value:'initial',g:0,s:1,b:null,expanded:'0 1 auto',desc:'Varsayılan davranış: büyümez, yer yetmezse küçülür.'},
+ {id:'auto',label:'Esnek',value:'auto',g:1,s:1,b:null,expanded:'1 1 auto',desc:'Kendi genişlik veya yüksekliğini baz alır; büyüyebilir ve küçülebilir.'},
+ {id:'none',label:'Sabit',value:'none',g:0,s:0,b:null,expanded:'0 0 auto',desc:'Kendi boyutunu korur; ne büyür ne küçülür.'},
+ {id:'0',label:'Tek sayı · 0',value:'0',g:0,s:1,b:'0%',expanded:'0 1 0%',desc:'Başlangıç boyutu sıfırdır; büyüme yok, daralabilir.'},
+ {id:'1',label:'Tek sayı · 1',value:'1',g:1,s:1,b:'0%',expanded:'1 1 0%',desc:'Kalan alanı eşit paylaştırır; temel boyut sıfırdan başlar.'},
+ {id:'2',label:'Tek sayı · 2',value:'2',g:2,s:1,b:'0%',expanded:'2 1 0%',desc:'flex: 1 kullanan çocuğun iki katı büyüme payı alır.'},
+ {id:'4',label:'Tek sayı · 4',value:'4',g:4,s:1,b:'0%',expanded:'4 1 0%',desc:'flex: 1 kullanan çocuğun dört katı büyüme payı alır.'},
+ {id:'10em',label:'Tek değer · uzunluk',value:'10em',g:1,s:1,b:'10em',expanded:'1 1 10em',desc:'Önce 10em alan ister; sonra büyüme ve küçülmeye katılır.'},
+ {id:'30%',label:'Tek değer · yüzde',value:'30%',g:1,s:1,b:'30%',expanded:'1 1 30%',desc:'Ana eksendeki kapsayıcı boyutunun yüzde 30’undan başlar.'},
+ {id:'min-content',label:'Tek değer · içerik',value:'min-content',g:1,s:1,b:'min-content',expanded:'1 1 min-content',desc:'İçeriğin küçülebileceği en dar boyuttan başlar.'},
+ {id:'1 30px',label:'İki değer · grow + basis',value:'1 30px',g:1,s:1,b:'30px',expanded:'1 1 30px',desc:'Büyüme oranı 1, başlangıç boyutu 30px; shrink varsayılanı 1.'},
+ {id:'1 2',label:'İki değer · grow + shrink',value:'1 2',g:1,s:2,b:'0%',expanded:'1 2 0%',desc:'Büyüme oranı 1; daralırken oranı 2 olur.'},
+ {id:'2 2',label:'İki değer · iki oran',value:'2 2',g:2,s:2,b:'0%',expanded:'2 2 0%',desc:'Büyüme 2, daralma 2; başlangıç boyutu 0% kabul edilir.'},
+ {id:'1 1 100px',label:'Üç değer · px başlangıç',value:'1 1 100px',g:1,s:1,b:'100px',expanded:'1 1 100px',desc:'Grow 1, shrink 1 ve 100px başlangıç boyutunu ayrı belirler.'},
+ {id:'2 2 10%',label:'Üç değer · yüzde başlangıç',value:'2 2 10%',g:2,s:2,b:'10%',expanded:'2 2 10%',desc:'Grow 2, shrink 2; başlangıç boyutu kapsayıcının yüzde 10’u.'},
+ {id:'inherit',label:'Kalıt',value:'inherit',g:0,s:1,b:null,expanded:'ebeveynin hesaplanan değeri',desc:'Ebeveynin hesaplanan flex değerini alır.'},
+ {id:'revert',label:'Önceki kaynak',value:'revert',g:0,s:1,b:null,expanded:'önceki kaynak / varsayılan',desc:'Bu kaynaktaki flex tanımını geri alır; önceki kaynağa döner.'},
+ {id:'revert-layer',label:'Önceki katman',value:'revert-layer',g:0,s:1,b:null,expanded:'önceki katman / varsayılan',desc:'Bu katmandaki flex tanımını geri alır; önceki katmana döner.'},
+ {id:'unset',label:'Sıfırla',value:'unset',g:0,s:1,b:null,expanded:'0 1 auto',desc:'flex kalıtılmadığı için başlangıç değerlerine döner.'}
+];
+const basisTxt=it=>it.b===null?'auto':typeof it.b==='number'?it.b+'px':it.b;
+const flTxt=it=>FL.find(f=>f.id===it.fx)?.value||`${it.g} ${it.s} ${basisTxt(it)}`;
+const flMatch=it=>FL.find(f=>f.id===it.fx)||FL.find(f=>f.g===it.g&&f.s===it.s&&f.b===it.b);
 const limSum=it=>{const n=['maxW','minW','maxH','minH'].filter(k=>it[k]!==null).length;return n?n+' sınır':'yok'};
 const I=(t,w,h,o)=>({t,w,h,...o});
 const tg=n=>I(n,28+n.length*8,30);
@@ -222,7 +244,7 @@ const TPL={
 function loadTpl(k){const T=TPL[k],was=isCol();S={...DEF,...T.S};uid=0;items=T.items.map(x=>mkS(x));sel=0;hit='';tpl=k;SZ.w=T.sz[0];SZ.h=T.sz[1];if(was!==isCol())spin();render()}
 function itemCss(it,col,k=1){
   const px=v=>+(v*k).toFixed(2)+'px',n=v=>v!==null;
-  let c=`order:${it.o};flex:${it.g} ${it.s} ${it.b===null?'auto':px(it.b)};align-self:${it.self};`;
+  let c=`order:${it.o};flex:${flTxt(it)};align-self:${it.self};`;
   if(col){
     const cm=Math.min(Math.max(it.w,it.minW||0),n(it.maxW)?it.maxW:1e9);
     c+=`height:${px(it.h)};min-width:${px(cm)};`+(n(it.minH)?`min-height:${px(it.minH)};`:'')+(n(it.maxH)?`max-height:${px(it.maxH)};`:'')+(n(it.maxW)?`max-width:${px(it.maxW)};`:'');
@@ -256,10 +278,10 @@ function ctl(){
   }else if(tab==='i'){
     const fm=flMatch(it);
     h+=`<div class="sws">${items.map((x,i)=>`<button class="sw${i===sel?' on':''}" data-sw="${i}" title="${x.t||x.id+1}" style="background:${COL[x.id%8]};font-size:${(x.t||'').length>2?10:13}px" aria-label="Çocuk ${i+1}">${x.t?x.t.slice(0,3):x.id+1}</button>`).join('')}<button class="sw ad" data-act="add" aria-label="Çocuk ekle">+</button><button class="sw ad" data-act="del" aria-label="Seçili çocuğu sil">−</button></div>`
-      +A('fl','flex','gm','',fm?fm[0]:flTxt(it),`<div class="chips">${FL.map((f,i)=>`<button class="chip${fm===f?' on':''}" data-fl="${i}"><span>flex: ${f[0]}</span><small>${f[1]} ${f[2]} ${f[3]===null?'auto':'0%'}</small></button>`).join('')}</div><p class="d"><code>flex: ${flTxt(it)}</code> grow, shrink ve basis değerlerini tek satırda yazar.</p><button class="pill${flAll?' on':''}" data-act="flall">Tüm çocuklara uygula</button>`)
+      +A('fl','flex','gm','',fm?fm.value:flTxt(it),`<div class="flex-options">${FL.map(f=>`<button class="chip flex-option${fm===f?' on':''}" data-fl="${f.id}"><strong>${f.label}</strong><code>flex: ${f.value}</code><small>${f.expanded}</small><span>${f.desc}</span></button>`).join('')}</div><p class="d">flex; grow, shrink ve basis değerlerini birleştirir. Bir seçeneği uygula, alanı genişletip daraltarak etkisini izle.</p><button class="pill${flAll?' on':''}" data-act="flall">Tüm çocuklara uygula</button>`)
       +SL('g','flex-grow',it.g,0,5,'Boş alan varsa, diğer çocuklarla bu oranda paylaşıp büyür.')
       +SL('s','flex-shrink',it.s,0,5,'Yer yetmezse bu oranda küçülür. 0 yazarsan küçülmez.')
-      +A('b','flex-basis','gm','',it.b===null?'auto':it.b+'px',`<div class="sl"><span><button class="tg${it.b===null?' on':''}" data-act="basis">auto</button></span><input type="range" data-i="b" min="0" max="240" step="4" value="${it.b===null?100:it.b}" ${it.b===null?'disabled':''} aria-label="flex-basis"><p>Büyüme ve küçülme başlamadan önce ana eksendeki başlangıç boyutu.</p></div>`)
+      +A('b','flex-basis','gm','',basisTxt(it),`<div class="sl"><span><button class="tg${it.b===null?' on':''}" data-act="basis">auto</button></span><input type="range" data-i="b" min="0" max="240" step="4" value="${typeof it.b==='number'?it.b:100}" aria-label="flex-basis"><p>Büyüme ve küçülme başlamadan önce ana eksendeki başlangıç boyutu.</p></div>`)
       +A('lim','min / max','gm','',limSum(it),limBody(it,col))
       +G('self','align-self','gc',cA,it.self,'data-ik')
       +SL('o','order',it.o,-3,3,'Dizilim sırası. Küçük değer önce gelir.');
@@ -296,7 +318,7 @@ function paint(){
       const isDefault=property==='order'?!it.o:property==='flex'?(it.g===0&&it.s===1&&it.b===null):property==='align-self'?it.self==='auto':false;
       c+=ln(property,value,isDefault);
     });
-    c+=ln('flex-grow',it.g,!it.g)+ln('flex-shrink',it.s,it.s===1)+ln('flex-basis',it.b===null?'auto':it.b+'px',it.b===null)
+    c+=ln('flex-grow',it.g,!it.g)+ln('flex-shrink',it.s,it.s===1)+ln('flex-basis',basisTxt(it),it.b===null)
       +ln('background-color',COL[it.id%COL.length])+ln('font-size',(it.t?13:FS[it.id%FS.length])+'px')+ln('color','#14183A',1)
       +'<div>}</div>';
   });
@@ -329,10 +351,10 @@ document.addEventListener('click',e=>{
   else if(d.act==='dellast'){if(items.length>1){items.pop();sel=Math.min(sel,items.length-1)}render()}
   else if(d.act==='flall'){flAll=!flAll;render()}
   else if(d.act==='lim'){const it=items[sel],k=d.key,df={maxW:120,minW:60,maxH:90,minH:40};it[k]=it[k]===null?df[k]:null;hit=P[k];render()}
-  else if(d.fl!==undefined){const f=FL[+d.fl];(flAll?items:[items[sel]]).forEach(x=>{x.g=f[1];x.s=f[2];x.b=f[3]});hit='flex';render()}
+  else if(d.fl!==undefined){const f=FL.find(x=>x.id===d.fl);if(f)(flAll?items:[items[sel]]).forEach(x=>{x.g=f.g;x.s=f.s;x.b=f.b;x.fx=f.id});hit='flex';render()}
   else if(d.tpl){loadTpl(d.tpl)}
   else if(d.act==='del'){if(items.length>1){items.splice(sel,1);sel=Math.min(sel,items.length-1)}render()}
-  else if(d.act==='basis'){const it=items[sel];it.b=it.b===null?100:null;hit='flex-basis';render()}
+  else if(d.act==='basis'){const it=items[sel];it.fx=null;it.b=it.b===null?100:null;hit='flex-basis';render()}
   else if(d.act==='reset'){load()}
   else if(d.act==='copy'){try{navigator.clipboard.writeText($('#cd').innerText);$('#cp').textContent='Kopyalandı';setTimeout(()=>$('#cp').textContent='Kopyala',1400)}catch(_){}}
 });
@@ -340,7 +362,7 @@ document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.sz){const m=maxDims();if(t.dataset.sz==='x')SZ.w=m.w*t.value/100;else SZ.h=m.h*t.value/100;paint();sync()}else if(t.dataset.gap!==undefined){S.gap=+t.value;hit='gap';$('#v-gap').textContent=t.value+'px';paint()}
   else if(t.dataset.lm){const k=t.dataset.lm;items[sel][k]=+t.value;hit=P[k];$('#lo-'+k).textContent=t.value+'px';const v=$('#v-lim');if(v)v.textContent=limSum(items[sel]);paint()}
-  else if(t.dataset.i){const k=t.dataset.i;items[sel][k]=+t.value;hit=P[k];$('#v-'+k).textContent=k==='b'?t.value+'px':t.value;const fe=$('#v-fl');if(fe){const q=items[sel],m=flMatch(q);fe.textContent=m?m[0]:flTxt(q)}paint()}
+  else if(t.dataset.i){const k=t.dataset.i;items[sel].fx=null;items[sel][k]=+t.value;hit=P[k];$('#v-'+k).textContent=k==='b'?t.value+'px':t.value;const fe=$('#v-fl');if(fe){const q=items[sel],m=flMatch(q);fe.textContent=m?m.value:flTxt(q)}paint()}
 });
 $('#pre').innerHTML=Object.keys(PRE).map(n=>`<button data-pre="${n}">${n}</button>`).join('')+'<button data-act="reset">Sıfırla</button>';
 load();
