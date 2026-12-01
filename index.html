@@ -309,7 +309,7 @@ function explainMissionRule(property,value){
  if(property==='min-width'||property==='min-height')return `Küçülme ${value} alt sınırında durur.`;
  if(property==='max-width'||property==='max-height')return `Büyüme ${value} üst sınırında durur.`;
  if(property==='order')return `Sıralamada ${value} değerine taşır.`;
- if(property==='align-self')return `Bu çocuğu çapraz eksende ${align[value]||value} hizalar.`;
+ if(property==='align-self')return ({center:'Bu çocuğu çapraz eksende ortalar.',stretch:'Bu çocuğu çapraz eksende esnetir.','flex-start':'Bu çocuğu çapraz eksenin başında tutar.','flex-end':'Bu çocuğu çapraz eksenin sonunda tutar.',baseline:'Bu çocuğu metin tabanına hizalar.'})[value]||`Bu çocuğun çapraz eksen hizasını ${value} yapar.`;
  return '';
 }
 function showMissionStep(){
@@ -323,6 +323,8 @@ function showMissionStep(){
   const addedRules=codeRows.filter(row=>row.classList.contains('new'));
   const explanations=stepIndex===0?['Önce kutuların boyutu ve rengi verildi. Flex henüz açık değil.']:[...new Set(addedRules.map(row=>explainMissionRule(row.querySelector('.k')?.textContent||'',row.querySelector('.v')?.textContent?.trim()||'')).filter(Boolean))];
   const footerText=explanations.slice(0,2).join(' ')+(explanations.length>2?' Diğer yeni kurallar maviyle vurgulandı.':'');
+  guideRun.nowSummary=footerText||'Bu aşamada yeni CSS kuralı eklenmedi.';
+  $('#now').innerHTML=`<p><b>${m.name}</b> · Aşama ${stepIndex+1}: ${step.title}</p><p>${guideRun.nowSummary}</p>`;
   const count=m.steps.length,progress=Math.round((guideRun.step+1)/count*100),last=guideRun.step===count-1;
   const next=m.steps[stepIndex+1];
   guide.innerHTML=`<section class="guide-panel editor-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="editor-topbar"><span class="editor-dots"><i></i><i></i><i></i></span><strong>Flexbox Atölyesi</strong><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="editor-meta"><span class="editor-file">▧ ${m.name} · index.css</span><span class="editor-step-count">Aşama ${stepIndex+1} / ${count}</span></div><div class="editor-progress"><i style="width:${progress}%"></i></div><div class="editor-code-wrap"><div class="editor-comment title">/* ${step.title} */</div>${explanations.map(note=>`<div class="editor-comment">/* ${note} */</div>`).join('')}<div class="mission-code">${codeRoot.innerHTML}</div></div><footer class="mission-footer"><p class="mission-footer-note"><b>Bu adım:</b> ${footerText||'CSS’te yeni bir kural eklendi; mavi satırları incele.'}</p><div class="mission-actions"><button class="pill" data-guide-menu>Görev listesi</button><button class="pill" data-guide-prev ${stepIndex===0?'disabled':''}>← Geri</button><span class="mission-spacer"></span><button class="pill on" data-guide-next aria-label="${last?'Görevi tamamla':`Sonraki aşamaya geç: ${next.title}`}">${last?'Görevi bitir':'İleri →'}</button></div></footer></section>`;
@@ -385,7 +387,7 @@ function paint(){
   $('#szl').textContent=rig.offsetWidth+' × '+rig.offsetHeight+' px';
   const mT=col?(rev?'aşağıdan yukarıya':'yukarıdan aşağıya'):(rev?'sağdan sola':'soldan sağa');
   const cT=col?(wr?'sağdan sola':'soldan sağa'):(wr?'aşağıdan yukarıya':'yukarıdan aşağıya');
-  $('#now').innerHTML=S.display==='flex'?`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+(tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğin gibi row ile column arasında geçince iki yön de yer değiştirir. justify yine ana ekseni, align yine çapraz ekseni yönetir.</p>'):'<p>Kapsayıcıda <b>display:flex</b> henüz yok. Çocuklar normal akışta alt alta dizilir.</p><p>Adım adım oluşturucuda display:flex seçildiğinde çocukların ana eksende nasıl sıralandığını göreceksin.</p>';
+  $('#now').innerHTML=guideRun?.nowSummary?`<p><b>${MISSIONS.find(x=>x.id===guideRun.id)?.name}</b> · Aşama ${guideRun.step+1}</p><p>${guideRun.nowSummary}</p>`:S.display==='flex'?`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+(tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğin gibi row ile column arasında geçince iki yön de yer değiştirir. justify yine ana ekseni, align yine çapraz ekseni yönetir.</p>'):'<p>Kapsayıcıda <b>display:flex</b> henüz yok. Çocuklar normal akışta alt alta dizilir.</p><p>Adım adım oluşturucuda display:flex seçildiğinde çocukların ana eksende nasıl sıralandığını göreceksin.</p>';
   const ln=(k,v,d)=>`<div class="ln${d?' dim':''}${hit===k?' hit':''}"><span class="k">${k}</span>: <span class="v">${v}</span>;</div>`;
   const missionStage=guideRun?guideRun.step:null;
   let c;
