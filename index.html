@@ -366,18 +366,34 @@ function paint(){
   const cT=col?(wr?'sağdan sola':'soldan sağa'):(wr?'aşağıdan yukarıya':'yukarıdan aşağıya');
   $('#now').innerHTML=S.display==='flex'?`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+(tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğin gibi row ile column arasında geçince iki yön de yer değiştirir. justify yine ana ekseni, align yine çapraz ekseni yönetir.</p>'):'<p>Kapsayıcıda <b>display:flex</b> henüz yok. Çocuklar normal akışta alt alta dizilir.</p><p>Adım adım oluşturucuda display:flex seçildiğinde çocukların ana eksende nasıl sıralandığını göreceksin.</p>';
   const ln=(k,v,d)=>`<div class="ln${d?' dim':''}${hit===k?' hit':''}"><span class="k">${k}</span>: <span class="v">${v}</span>;</div>`;
-  let c='<div>.container {</div>'+ln('display',S.display,S.display===DEF.display)+['dir','wrap','jc','ai','ac'].map(k=>ln(P[k],S[k],S[k]===DEF[k])).join('')+ln('gap',S.gap+'px',S.gap===DEF.gap)+'<div>}</div>';
-  items.forEach((it,i)=>{
-    const base=itemCss(it,col).split(';').filter(Boolean).map(rule=>{const colon=rule.indexOf(':');return [rule.slice(0,colon),rule.slice(colon+1)]});
-    c+=`<div>/* Çocuk ${i+1} */</div><div>.it:nth-child(${i+1}) {</div>`;
-    base.forEach(([property,value])=>{
-      const isDefault=property==='order'?!it.o:property==='flex'?(it.g===0&&it.s===1&&it.b===null):property==='align-self'?it.self==='auto':false;
-      c+=ln(property,value,isDefault);
+  const missionStage=guideRun?guideRun.step:null;
+  let c;
+  if(missionStage!==null){
+    c='<div>.container {</div>'+ln('width',Math.round(SZ.w)+'px')+ln('height',Math.round(SZ.h)+'px')+ln('background-color','#F7F8FD')+'<div>}</div>';
+    if(missionStage>=1)c+='<div>.container {</div>'+ln('display','flex')+'<div>}</div>';
+    if(missionStage>=2)c+='<div>.container {</div>'+ln('flex-direction',S.dir)+ln('flex-wrap',S.wrap)+ln('justify-content',S.jc)+ln('align-items',S.ai)+ln('align-content',S.ac)+ln('gap',S.gap+'px')+'<div>}</div>';
+    items.forEach((it,i)=>{
+      c+=`<div>.child:nth-child(${i+1}) {</div>`+ln('width',it.w+'px')+ln('height',it.h+'px')+ln('background-color',COL[it.id%COL.length]);
+      if(it.g!==0||it.s!==1||it.b!==null)c+=ln('flex-grow',it.g,!it.g)+ln('flex-shrink',it.s,it.s===1)+ln('flex-basis',basisTxt(it),it.b===null);
+      if(it.maxW!==null)c+=ln('max-width',it.maxW+'px');if(it.minW!==null)c+=ln('min-width',it.minW+'px');
+      if(it.maxH!==null)c+=ln('max-height',it.maxH+'px');if(it.minH!==null)c+=ln('min-height',it.minH+'px');
+      if(it.o)c+=ln('order',it.o);if(it.self!=='auto')c+=ln('align-self',it.self);
+      c+='<div>}</div>';
     });
-    c+=ln('flex-grow',it.g,!it.g)+ln('flex-shrink',it.s,it.s===1)+ln('flex-basis',basisTxt(it),it.b===null)
-      +ln('background-color',COL[it.id%COL.length])+ln('font-size',(it.t?13:FS[it.id%FS.length])+'px')+ln('color','#14183A',1)
-      +'<div>}</div>';
-  });
+  }else{
+    c='<div>.container {</div>'+ln('display',S.display,S.display===DEF.display)+['dir','wrap','jc','ai','ac'].map(k=>ln(P[k],S[k],S[k]===DEF[k])).join('')+ln('gap',S.gap+'px',S.gap===DEF.gap)+'<div>}</div>';
+    items.forEach((it,i)=>{
+      const base=itemCss(it,col).split(';').filter(Boolean).map(rule=>{const colon=rule.indexOf(':');return [rule.slice(0,colon),rule.slice(colon+1)]});
+      c+=`<div>/* Çocuk ${i+1} */</div><div>.it:nth-child(${i+1}) {</div>`;
+      base.forEach(([property,value])=>{
+        const isDefault=property==='order'?!it.o:property==='flex'?(it.g===0&&it.s===1&&it.b===null):property==='align-self'?it.self==='auto':false;
+        c+=ln(property,value,isDefault);
+      });
+      c+=ln('flex-grow',it.g,!it.g)+ln('flex-shrink',it.s,it.s===1)+ln('flex-basis',basisTxt(it),it.b===null)
+        +ln('background-color',COL[it.id%COL.length])+ln('font-size',(it.t?13:FS[it.id%FS.length])+'px')+ln('color','#14183A',1)
+        +'<div>}</div>';
+    });
+  }
   const ce=$('#cd');if(ce)ce.innerHTML=c;
 }
 function render(){ctl();paint()}
