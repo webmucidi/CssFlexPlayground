@@ -188,17 +188,20 @@ const FL=[
  {id:'initial',label:'Başlangıç',value:'initial',g:0,s:1,b:null,expanded:'0 1 auto',desc:'Varsayılan davranış: büyümez, yer yetmezse küçülür.'},
  {id:'auto',label:'Esnek',value:'auto',g:1,s:1,b:null,expanded:'1 1 auto',desc:'Kendi genişlik veya yüksekliğini baz alır; büyüyebilir ve küçülebilir.'},
  {id:'none',label:'Sabit',value:'none',g:0,s:0,b:null,expanded:'0 0 auto',desc:'Kendi boyutunu korur; ne büyür ne küçülür.'},
- {id:'0',label:'Tek sayı · 0',value:'0',g:0,s:1,b:'0%',expanded:'0 1 0%',desc:'Başlangıç boyutu sıfırdır; büyüme yok, daralabilir.'},
- {id:'1',label:'Tek sayı · 1',value:'1',g:1,s:1,b:'0%',expanded:'1 1 0%',desc:'Kalan alanı eşit paylaştırır; temel boyut sıfırdan başlar.'},
- {id:'2',label:'Tek sayı · 2',value:'2',g:2,s:1,b:'0%',expanded:'2 1 0%',desc:'flex: 1 kullanan çocuğun iki katı büyüme payı alır.'},
- {id:'4',label:'Tek sayı · 4',value:'4',g:4,s:1,b:'0%',expanded:'4 1 0%',desc:'flex: 1 kullanan çocuğun dört katı büyüme payı alır.'},
+ {id:'1',label:'Tek sayı · 1',value:'1',g:1,s:1,b:'0%',expanded:'1 1 0%',desc:'Kısa yazımda basis 0% olur. 100px basis seçenekleriyle karşılaştır.'},
+ {id:'2',label:'Tek sayı · 2',value:'2',g:2,s:1,b:'0%',expanded:'2 1 0%',desc:'Kısa yazımda basis 0% olur; flex: 1 oranının iki katı pay alır.'},
+ {id:'4',label:'Tek sayı · 4',value:'4',g:4,s:1,b:'0%',expanded:'4 1 0%',desc:'Kısa yazımda basis 0% olur; flex: 1 oranının dört katı pay alır.'},
  {id:'10em',label:'Tek değer · uzunluk',value:'10em',g:1,s:1,b:'10em',expanded:'1 1 10em',desc:'Önce 10em alan ister; sonra büyüme ve küçülmeye katılır.'},
  {id:'30%',label:'Tek değer · yüzde',value:'30%',g:1,s:1,b:'30%',expanded:'1 1 30%',desc:'Ana eksendeki kapsayıcı boyutunun yüzde 30’undan başlar.'},
  {id:'min-content',label:'Tek değer · içerik',value:'min-content',g:1,s:1,b:'min-content',expanded:'1 1 min-content',desc:'İçeriğin küçülebileceği en dar boyuttan başlar.'},
  {id:'1 30px',label:'İki değer · grow + basis',value:'1 30px',g:1,s:1,b:'30px',expanded:'1 1 30px',desc:'Büyüme oranı 1, başlangıç boyutu 30px; shrink varsayılanı 1.'},
  {id:'1 2',label:'İki değer · grow + shrink',value:'1 2',g:1,s:2,b:'0%',expanded:'1 2 0%',desc:'Büyüme oranı 1; daralırken oranı 2 olur.'},
  {id:'2 2',label:'İki değer · iki oran',value:'2 2',g:2,s:2,b:'0%',expanded:'2 2 0%',desc:'Büyüme 2, daralma 2; başlangıç boyutu 0% kabul edilir.'},
- {id:'1 1 100px',label:'Üç değer · px başlangıç',value:'1 1 100px',g:1,s:1,b:'100px',expanded:'1 1 100px',desc:'Grow 1, shrink 1 ve 100px başlangıç boyutunu ayrı belirler.'},
+ {id:'1 1 100px',label:'100px basis · grow 1',value:'1 1 100px',g:1,s:1,b:'100px',expanded:'1 1 100px',desc:'Grow 1, shrink 1 ve 100px başlangıç boyutu.'},
+ {id:'2 1 100px',label:'100px basis · grow 2',value:'2 1 100px',g:2,s:1,b:'100px',expanded:'2 1 100px',desc:'Aynı 100px başlangıç; grow oranı 1 yerine 2.'},
+ {id:'4 1 100px',label:'100px basis · grow 4',value:'4 1 100px',g:4,s:1,b:'100px',expanded:'4 1 100px',desc:'Aynı 100px başlangıç; grow oranı 4 ile daha çok pay alır.'},
+ {id:'1 2 100px',label:'100px basis · shrink 2',value:'1 2 100px',g:1,s:2,b:'100px',expanded:'1 2 100px',desc:'Aynı 100px başlangıç; daralırken shrink oranı 2.'},
+ {id:'2 2 100px',label:'100px basis · grow/shrink 2',value:'2 2 100px',g:2,s:2,b:'100px',expanded:'2 2 100px',desc:'Aynı 100px başlangıç; grow ve shrink oranları 2.'},
  {id:'2 2 10%',label:'Üç değer · yüzde başlangıç',value:'2 2 10%',g:2,s:2,b:'10%',expanded:'2 2 10%',desc:'Grow 2, shrink 2; başlangıç boyutu kapsayıcının yüzde 10’u.'},
  {id:'inherit',label:'Kalıt',value:'inherit',g:0,s:1,b:null,expanded:'ebeveynin hesaplanan değeri',desc:'Ebeveynin hesaplanan flex değerini alır.'},
  {id:'revert',label:'Önceki kaynak',value:'revert',g:0,s:1,b:null,expanded:'önceki kaynak / varsayılan',desc:'Bu kaynaktaki flex tanımını geri alır; önceki kaynağa döner.'},
@@ -278,10 +281,10 @@ function ctl(){
   }else if(tab==='i'){
     const fm=flMatch(it);
     h+=`<div class="sws">${items.map((x,i)=>`<button class="sw${i===sel?' on':''}" data-sw="${i}" title="${x.t||x.id+1}" style="background:${COL[x.id%8]};font-size:${(x.t||'').length>2?10:13}px" aria-label="Çocuk ${i+1}">${x.t?x.t.slice(0,3):x.id+1}</button>`).join('')}<button class="sw ad" data-act="add" aria-label="Çocuk ekle">+</button><button class="sw ad" data-act="del" aria-label="Seçili çocuğu sil">−</button></div>`
-      +A('fl','flex','gm','',fm?fm.value:flTxt(it),`<div class="flex-options">${FL.map(f=>`<button class="chip flex-option${fm===f?' on':''}" data-fl="${f.id}"><strong>${f.label}</strong><code>flex: ${f.value}</code><small>${f.expanded}</small><span>${f.desc}</span></button>`).join('')}</div><p class="d">flex; grow, shrink ve basis değerlerini birleştirir. Bir seçeneği uygula, alanı genişletip daraltarak etkisini izle.</p><button class="pill${flAll?' on':''}" data-act="flall">Tüm çocuklara uygula</button>`)
+      +A('fl','flex','gm','',fm?fm.value:flTxt(it),`<div class="flex-options">${FL.map(f=>`<button class="chip flex-option${fm===f?' on':''}" data-fl="${f.id}"><strong>${f.label}</strong><code>flex: ${f.value}</code><small>${f.expanded}</small><span>${f.desc}</span></button>`).join('')}</div><p class="d">Tek sayı kısa yazımında basis 0% olur. 100px basis seçenekleri aynı grow/shrink oranlarını daha görünür bir başlangıç boyutuyla karşılaştırır. Bir seçeneği uygula, alanı genişletip daralt.</p><button class="pill${flAll?' on':''}" data-act="flall">Tüm çocuklara uygula</button>`)
       +SL('g','flex-grow',it.g,0,5,'Boş alan varsa, diğer çocuklarla bu oranda paylaşıp büyür.')
       +SL('s','flex-shrink',it.s,0,5,'Yer yetmezse bu oranda küçülür. 0 yazarsan küçülmez.')
-      +A('b','flex-basis','gm','',basisTxt(it),`<div class="sl"><span><button class="tg${it.b===null?' on':''}" data-act="basis">auto</button></span><input type="range" data-i="b" min="0" max="240" step="4" value="${typeof it.b==='number'?it.b:100}" aria-label="flex-basis"><p>Büyüme ve küçülme başlamadan önce ana eksendeki başlangıç boyutu.</p></div>`)
+      +A('b','flex-basis','gm','',basisTxt(it),`<div class="sl"><span><button class="tg${it.b===null?' on':''}" data-act="basis">auto</button></span><input type="range" data-i="b" min="0" max="240" step="4" value="${typeof it.b==='number'?it.b:100}" ${typeof it.b==='number'?'':'disabled'} aria-label="flex-basis"><p>Büyüme ve küçülme başlamadan önce ana eksendeki başlangıç boyutu.</p></div>`)
       +A('lim','min / max','gm','',limSum(it),limBody(it,col))
       +G('self','align-self','gc',cA,it.self,'data-ik')
       +SL('o','order',it.o,-3,3,'Dizilim sırası. Küçük değer önce gelir.');
