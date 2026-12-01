@@ -21,7 +21,7 @@ h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}
 .top p{margin:4px 0 0;color:var(--mut)}
 .pre{display:flex;flex-wrap:wrap;gap:6px}
 .pre button{border:1.5px solid var(--ln);background:var(--pn);border-radius:99px;padding:6px 14px;font-weight:600;font-size:13px}
-.pre button:hover{border-color:var(--m)}
+.pre button:hover{border-color:var(--m)}.pre button.primary{border-color:var(--m);background:var(--m);color:#fff;font-weight:700}
 .wrap{width:100%;margin:0 auto;padding:12px 24px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(380px, min(440px, 32vw));gap:20px;flex:1;min-height:0}.left{display:flex;flex-direction:column;min-height:0}
 .pill{border:1.5px solid var(--ln);background:var(--chip);border-radius:99px;padding:3px 12px;font-size:12.5px;font-weight:600}
 .pill:hover{border-color:var(--m)}.pill.on{border-color:var(--m);background:var(--mb);color:var(--m)}
@@ -109,8 +109,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--a,var(--m));out
 .sw{width:34px;height:34px;border-radius:10px;border:0;font-weight:800;color:#14183A}
 .sw.on{box-shadow:0 0 0 2px var(--pn),0 0 0 4px var(--ink)}
 .sws .ad{border:1.5px dashed var(--mut);background:transparent;color:var(--mut)}
-.flex-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.flex-option{justify-items:start;text-align:left;padding:9px;gap:4px;white-space:normal}.flex-option strong{font:700 12px Figtree,sans-serif}.flex-option code{font:500 11px "DM Mono",monospace}.flex-option small{font:500 10px/1.35 "DM Mono",monospace;color:var(--mut)}.flex-option span{font:400 11px/1.35 Figtree,sans-serif;color:var(--mut)}
-@media(max-width:640px){body{height:auto;min-height:100dvh;overflow:auto}.top{padding:10px 14px 0;align-items:flex-start;flex-direction:column;gap:8px}.top p{display:none}h1{font-size:20px}.pre{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 0 3px}.pre button{white-space:nowrap;padding:4px 10px}.wrap{display:flex;flex-direction:column;padding:8px 12px 12px;gap:10px;min-height:0}.left{flex:none}.stage{padding:44px 12px 34px 48px;height:min(48dvh,440px);min-height:280px;flex:none!important;border-radius:20px}.now{margin-top:8px;padding:12px 14px}.now p+p{display:block}.pn{height:min(72dvh,760px);min-height:560px;border-radius:20px}.ax b{display:none}.ax.v{left:-30px}.ax.h{top:-30px}.ax{font-size:11px}.tabs button{font-size:12px}}
+.guide-backdrop{position:fixed;z-index:30;inset:0;display:none;place-items:stretch end;padding:16px;background:linear-gradient(90deg,transparent 48%,rgba(8,12,35,.12));pointer-events:none}.guide-backdrop.open{display:grid}.guide-panel{pointer-events:auto;width:min(440px,100%);height:100%;max-height:calc(100dvh - 32px);overflow:auto;background:var(--pn);border:1px solid var(--ln);border-radius:24px;padding:20px;box-shadow:0 20px 70px rgba(12,18,48,.3)}.guide-head{display:flex;align-items:flex-start;gap:10px}.guide-head h2{font-size:21px;line-height:1.2;margin:0}.guide-head p,.guide-copy{margin:8px 0 0;color:var(--mut);font-size:13px}.guide-close{margin-left:auto;border:0;background:var(--chip);border-radius:50%;width:34px;height:34px;flex:none;font-size:20px}.mission-list{display:grid;gap:8px;margin-top:16px}.mission-card{display:grid;gap:4px;text-align:left;padding:13px;border:1.5px solid var(--ln);border-radius:15px;background:var(--chip)}.mission-card:hover{border-color:var(--m)}.mission-card b{font-size:14px}.mission-card span{font-size:12px;color:var(--mut)}.guide-progress{height:6px;border-radius:99px;background:var(--chip);overflow:hidden;margin:18px 0 12px}.guide-progress i{display:block;height:100%;background:var(--m);border-radius:inherit;transition:width .2s}.guide-step{font-weight:800;font-size:17px;margin:0}.guide-actions{display:flex;gap:8px;align-items:center;margin-top:18px}.guide-actions .pill:last-child{margin-left:auto}.guide-count{font:500 11px "DM Mono",monospace;color:var(--mut);margin-right:auto}.guide-panel .d{min-height:0}.flex-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.flex-option{justify-items:start;text-align:left;padding:9px;gap:4px;white-space:normal}.flex-option strong{font:700 12px Figtree,sans-serif}.flex-option code{font:500 11px "DM Mono",monospace}.flex-option small{font:500 10px/1.35 "DM Mono",monospace;color:var(--mut)}.flex-option span{font:400 11px/1.35 Figtree,sans-serif;color:var(--mut)}
+@media(max-width:640px){.guide-backdrop{padding:8px;place-items:end center}.guide-panel{width:100%;height:auto;max-height:76dvh;border-radius:20px;padding:16px}.guide-head h2{font-size:19px}body{height:auto;min-height:100dvh;overflow:auto}.top{padding:10px 14px 0;align-items:flex-start;flex-direction:column;gap:8px}.top p{display:none}h1{font-size:20px}.pre{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 0 3px}.pre button{white-space:nowrap;padding:4px 10px}.wrap{display:flex;flex-direction:column;padding:8px 12px 12px;gap:10px;min-height:0}.left{flex:none}.stage{padding:44px 12px 34px 48px;height:min(48dvh,440px);min-height:280px;flex:none!important;border-radius:20px}.now{margin-top:8px;padding:12px 14px}.now p+p{display:block}.pn{height:min(72dvh,760px);min-height:560px;border-radius:20px}.ax b{display:none}.ax.v{left:-30px}.ax.h{top:-30px}.ax{font-size:11px}.tabs button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.dev.spin,.cd .ln.hit{animation:none}}
 </style>
 </head>
@@ -133,13 +133,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--a,var(--m));out
   </section>
   <aside class="pn" id="pn"></aside>
 </main>
+<div class="guide-backdrop" id="guide" aria-hidden="true"></div>
 <script>
 const $=s=>document.querySelector(s);
 const scr=$('#scr'),rig=$('#rig'),dev=$('#dev'),axM=$('#axM'),axC=$('#axC'),pn=$('#pn');
 const COL=['#8EA2FF','#7FD8C3','#FFC76B','#F59AC0','#9BD36A','#B08CFF','#6CC5F2','#FF9D7A'];
 const W=[64,52,76,58,70,56,66,60],H=[56,84,48,100,64,76,52,90],FS=[16,26,19,32,22,28,17,24];
-const DEF={dir:'row',wrap:'nowrap',jc:'flex-start',ai:'stretch',ac:'stretch',gap:12};
-const P={dir:'flex-direction',wrap:'flex-wrap',jc:'justify-content',ai:'align-items',ac:'align-content',gap:'gap',self:'align-self',g:'flex-grow',s:'flex-shrink',b:'flex-basis',o:'order',fl:'flex',maxW:'max-width',minW:'min-width',maxH:'max-height',minH:'min-height'};
+const DEF={display:'flex',dir:'row',wrap:'nowrap',jc:'flex-start',ai:'stretch',ac:'stretch',gap:12};
+const P={display:'display',dir:'flex-direction',wrap:'flex-wrap',jc:'justify-content',ai:'align-items',ac:'align-content',gap:'gap',self:'align-self',g:'flex-grow',s:'flex-shrink',b:'flex-basis',o:'order',fl:'flex',maxW:'max-width',minW:'min-width',maxH:'max-height',minH:'min-height'};
 const OPT={dir:['row','row-reverse','column','column-reverse'],wrap:['nowrap','wrap','wrap-reverse'],jc:['flex-start','center','flex-end','space-between','space-around','space-evenly'],ai:['stretch','flex-start','center','flex-end','baseline'],ac:['stretch','flex-start','center','flex-end','space-between','space-around'],self:['auto','stretch','flex-start','center','flex-end','baseline']};
 const DESC={
 dir:{row:'Ana eksen yatay. Çocuklar soldan sağa dizilir.','row-reverse':'Ana eksen yatay. Sıra sağdan sola döner.',column:'Ana eksen dikey. Çocuklar yukarıdan aşağıya dizilir.','column-reverse':'Ana eksen dikey. Sıra aşağıdan yukarıya döner.'},
@@ -148,8 +149,7 @@ jc:{'flex-start':'Çocuklar ana eksenin başına toplanır.',center:'Çocuklar a
 ai:{stretch:'Çapraz boyutu otomatik olan çocuklar çapraz eksende uzar.','flex-start':'Çocuklar çapraz eksenin başına yaslanır.',center:'Çocuklar çapraz eksende ortalanır.','flex-end':'Çocuklar çapraz eksenin sonuna yaslanır.',baseline:'Yazı taban çizgileri hizalanır. Sütunda flex-start gibi davranır.'},
 ac:{stretch:'Satırlar kalan çapraz alanı paylaşarak uzar.','flex-start':'Satırlar çapraz eksenin başında toplanır.',center:'Satırlar çapraz eksende ortalanır.','flex-end':'Satırlar çapraz eksenin sonunda toplanır.','space-between':'İlk ve son satır uçlara yaslanır, boşluk aralara dağılır.','space-around':'Her satırın çevresinde eşit boşluk kalır.'},
 self:{auto:'Kapsayıcıdaki align-items değeri geçerli olur.',stretch:'Bu çocuk çapraz eksende uzar.','flex-start':'Bu çocuk çapraz eksenin başına yaslanır.',center:'Bu çocuk çapraz eksende ortalanır.','flex-end':'Bu çocuk çapraz eksenin sonuna yaslanır.',baseline:'Bu çocuk yazı taban çizgisine göre hizalanır.'}};
-const PRE={'Ortala':[{jc:'center',ai:'center'}],'Menü çubuğu':[{jc:'space-between',ai:'center'},4],'Kartlar':[{wrap:'wrap',ai:'flex-start',ac:'flex-start',gap:10},8],'Mobil sütun':[{dir:'column',jc:'space-between',ai:'center'}]};
-let S,items,sel=0,tab='c',hit='',uid=0,flAll=false,tpl=null;const SZ={w:400,h:225};
+let S,items,sel=0,tab='c',hit='',uid=0,flAll=false,tpl=null,guideRun=null;const SZ={w:400,h:225};const guide=$('#guide');
 function maxDims(){const st=document.querySelector('.stage'),c=getComputedStyle(st);return{w:st.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),h:st.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)}}
 function clampSZ(){const m=maxDims();SZ.w=Math.max(110,Math.min(m.w,SZ.w));SZ.h=Math.max(90,Math.min(m.h,SZ.h))}
 const isCol=()=>S.dir.startsWith('column');
@@ -244,7 +244,50 @@ const TPL={
   tip:'Ekranı genişlet: B, 100 px’de durur (max-width). Daralt: C ve D, 90 px’de durur (min-width). E, max-height ile stretch’i keser.',
   items:[I('A',60,100,{g:1}),I('B',60,100,{g:1,maxW:100}),I('C',140,100,{minW:90}),I('D',140,100,{minW:90}),I('E',60,100,{g:1,maxH:80})],gen:i=>I('+',60,100,{g:1})}
 };
-function loadTpl(k){const T=TPL[k],was=isCol();S={...DEF,...T.S};uid=0;items=T.items.map(x=>mkS(x));sel=0;hit='';tpl=k;SZ.w=T.sz[0];SZ.h=T.sz[1];if(was!==isCol())spin();render()}
+const galleryBase=['Foto 1','Foto 2','Foto 3','Foto 4','Foto 5','Foto 6'].map(t=>I(t,132,92,{g:0,s:1,b:null}));
+const photoSteps=[
+ {title:'Çocuk nesnelerini oluştur',text:'Galeri için altı çocuk hazır. display:flex henüz yok; normal akışta alt alta duruyorlar.',S:{display:'block',dir:'row',wrap:'nowrap',jc:'flex-start',ai:'stretch',ac:'stretch',gap:0},items:galleryBase,size:[480,270]},
+ {title:'Kapsayıcıyı flex yap',text:'display:flex çocukları ana eksende yan yana dizer. Tek satır dar gelince flex-shrink onları küçültür.',S:{display:'flex',dir:'row',wrap:'nowrap',jc:'flex-start',ai:'stretch',ac:'stretch',gap:8},items:galleryBase,size:[480,270]},
+ {title:'Satırları sar ve boşluk ekle',text:'flex-wrap:wrap sığmayan fotoğrafları yeni satıra taşır. gap kartlar arasında düzenli aralık bırakır.',S:{display:'flex',dir:'row',wrap:'wrap',jc:'center',ai:'flex-start',ac:'flex-start',gap:10},items:galleryBase,size:[480,270]},
+ {title:'Başlangıç boyutunu belirle',text:'flex-basis:100px her çocuk için net bir başlangıç genişliği verir. grow kapalı olduğu için satırdaki boşluk kalır.',S:{display:'flex',dir:'row',wrap:'wrap',jc:'center',ai:'flex-start',ac:'flex-start',gap:10},items:galleryBase.map(x=>({...x,b:100})),size:[480,270]},
+ {title:'Boş alanı grow ile doldur',text:'flex:1 1 100px çocukların 100px’ten başlamasını, sonra satırdaki boşluğu eşit paylaşmasını sağlar.',S:{display:'flex',dir:'row',wrap:'wrap',jc:'flex-start',ai:'flex-start',ac:'flex-start',gap:10},items:galleryBase.map(x=>({...x,g:1,b:100})),size:[480,270]},
+ {title:'Bir fotoğrafı öne çıkar',text:'İlk fotoğrafın grow değeri 2. Aynı satırdaki diğer çocukların her biri 1 pay alırken o 2 pay alır.',S:{display:'flex',dir:'row',wrap:'wrap',jc:'flex-start',ai:'flex-start',ac:'flex-start',gap:10},items:galleryBase.map((x,i)=>({...x,g:i===0?2:1,b:100})),size:[480,270]},
+ {title:'Dar alanda shrink etkisi',text:'Tek satıra dönünce alan yetmez. İlk fotoğraf shrink:0 ile boyunu korur; diğerleri shrink:1 ile küçülür.',S:{display:'flex',dir:'row',wrap:'nowrap',jc:'flex-start',ai:'center',ac:'stretch',gap:8},items:galleryBase.map((x,i)=>({...x,g:0,s:i===0?0:1,b:120})),size:[480,270]},
+ {title:'Galeriyi tamamla',text:'Wrap, 100px basis ve grow birlikte çalışıyor. İlk fotoğraf iki pay alırken diğerleri birer payla satırları dolduruyor.',S:{display:'flex',dir:'row',wrap:'wrap',jc:'flex-start',ai:'flex-start',ac:'flex-start',gap:10},items:galleryBase.map((x,i)=>({...x,g:i===0?2:1,s:1,b:100})),size:[480,270]}
+];
+const categoryBase=['Moda','Kitap','Müzik','Ev','Spor','Yemek'].map(t=>I(t,100,86,{g:0,s:1,b:null}));
+const categorySteps=[
+ {title:'Kategori çocuklarını oluştur',text:'Altı kategori kutusu hazır; henüz flex etkin değil ve kutular alt alta duruyor.',S:{display:'block',wrap:'nowrap',jc:'flex-start',ai:'stretch',ac:'stretch',gap:0},items:categoryBase,size:[480,270]},
+ {title:'display:flex ile yan yana getir',text:'Kapsayıcı flex olduğunda kategori kutuları ana eksende sıralanır.',S:{display:'flex',wrap:'nowrap',jc:'flex-start',ai:'stretch',ac:'stretch',gap:8},items:categoryBase,size:[480,270]},
+ {title:'Izgarayı sar ve ortala',text:'wrap yeni satırlar açar; justify-content:center son satır dahil kutuları yatayda ortalar.',S:{display:'flex',wrap:'wrap',jc:'center',ai:'flex-start',ac:'flex-start',gap:12},items:categoryBase,size:[480,270]},
+ {title:'100px başlangıç boyutu',text:'Her kutu flex-basis:100px ile başlar. Grow kapalıyken aradaki boşluğu gör.',S:{display:'flex',wrap:'wrap',jc:'center',ai:'flex-start',ac:'flex-start',gap:12},items:categoryBase.map(x=>({...x,b:100})),size:[480,270]},
+ {title:'Kutuları eşit büyüt',text:'flex:1 1 100px her satırdaki boş alanı kutular arasında eşit dağıtır.',S:{display:'flex',wrap:'wrap',jc:'flex-start',ai:'flex-start',ac:'flex-start',gap:12},items:categoryBase.map(x=>({...x,g:1,b:100})),size:[480,270]}
+];
+const asymBase=[I('A',170,96,{g:1,s:1,b:null}),I('B',110,96,{g:1,s:1,b:null}),I('C',110,96,{g:1,s:1,b:null}),I('D',170,96,{g:1,s:1,b:null}),I('E',110,96,{g:1,s:1,b:null}),I('F',110,96,{g:1,s:1,b:null})];
+const asymSteps=[
+ {title:'Altı fotoğraf nesnesi',text:'Galeri için altı çocuk oluşturuldu. Henüz display:flex yok; her biri kendi satırında.',S:{display:'block',wrap:'nowrap',jc:'flex-start',ai:'stretch',ac:'stretch',gap:0},items:asymBase,size:[480,270]},
+ {title:'Flex satırını aç',text:'display:flex çocukları yan yana taşır; flex-wrap ile sığmayanlar alt satıra geçebilir.',S:{display:'flex',wrap:'wrap',jc:'flex-start',ai:'flex-start',ac:'flex-start',gap:10},items:asymBase,size:[480,270]},
+ {title:'Başlangıç boyutlarını kur',text:'Bütün çocuklara 100px basis verip grow:1 yapınca satırlar boşluğu eşit paylaşır.',S:{display:'flex',wrap:'wrap',jc:'flex-start',ai:'flex-start',ac:'flex-start',gap:10},items:asymBase.map(x=>({...x,g:1,b:100})),size:[480,270]},
+ {title:'Asimetrik vurguyu ekle',text:'Öne çıkan A ve D fotoğrafları 150px basis ve grow:2 alır. Diğerleri 100px ve grow:1 kalır.',S:{display:'flex',wrap:'wrap',jc:'flex-start',ai:'flex-start',ac:'flex-start',gap:10},items:asymBase.map((x,i)=>({...x,g:i===0||i===3?2:1,b:i===0||i===3?150:100})),size:[480,270]}
+];
+const MISSIONS=[
+ {id:'photo',name:'Fotoğraf galerisi',summary:'6 öğe, responsive satırlar ve grow/shrink denemesi',steps:photoSteps},
+ {id:'categories',name:'Kategori kutuları',summary:'Wrap, ortalama ve eşit büyüyen kutular',steps:categorySteps},
+ {id:'asym',name:'Asimetrik foto galeri',summary:'Büyük featured fotoğraflar ve farklı basis değerleri',steps:asymSteps}
+];
+function openGuideMenu(){
+  guideRun=null;guide.classList.add('open');guide.setAttribute('aria-hidden','false');
+  guide.innerHTML=`<section class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="guide-head"><div><h2 id="guide-title">Adım adım oluşturucu</h2><p>Bir hedef seç. Yapıyı her adımda hazır olarak gör; İleri ile sonraki işlemin etkisine geç.</p></div><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="mission-list">${MISSIONS.map(m=>`<button class="mission-card" data-mission="${m.id}"><b>${m.name}</b><span>${m.summary}</span></button>`).join('')}</div></section>`;
+}
+function closeGuide(){guideRun=null;guide.classList.remove('open');guide.setAttribute('aria-hidden','true');guide.innerHTML=''}
+function startMission(id){guideRun={id,step:0};showMissionStep()}
+function showMissionStep(){
+  const m=MISSIONS.find(x=>x.id===guideRun?.id);if(!m)return;
+  const step=m.steps[guideRun.step];S={...DEF,...step.S};uid=0;items=step.items.map(x=>mkS(x));sel=step.sel||0;hit='';tab='i';tpl=null;flAll=false;SZ.w=step.size[0];SZ.h=step.size[1];render();
+  const count=m.steps.length,progress=Math.round((guideRun.step+1)/count*100),last=guideRun.step===count-1;
+  guide.innerHTML=`<section class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="guide-head"><div><h2 id="guide-title">${m.name}</h2><p>${m.summary}</p></div><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="guide-progress" aria-label="Adım ${guideRun.step+1} / ${count}"><i style="width:${progress}%"></i></div><p class="guide-count">Adım ${guideRun.step+1} / ${count}</p><h3 class="guide-step">${step.title}</h3><p class="guide-copy">${step.text}</p><p class="d">Bu adım simülasyonda uygulandı. Soldaki ekranda sonucu, Çocuklar sekmesinde değerleri izle.</p><div class="guide-actions"><button class="pill" data-guide-menu>Görev seç</button><button class="pill" data-guide-prev ${guideRun.step===0?'disabled':''}>Geri</button><button class="pill on" data-guide-next>${last?'Görevi tamamla':'İleri'}</button></div></section>`;
+}
+function loadTpl(k){const T=TPL[k],was=isCol();S={...DEF,...T.S};uid=0;items=T.items.map(x=>mkS(x));sel=0;hit='';tab='c';tpl=k;SZ.w=T.sz[0];SZ.h=T.sz[1];if(was!==isCol())spin();render()}
 function itemCss(it,col,k=1){
   const px=v=>+(v*k).toFixed(2)+'px',n=v=>v!==null;
   let c=`order:${it.o};flex:${flTxt(it)};align-self:${it.self};`;
@@ -299,10 +342,10 @@ function ctl(){
 }
 function paint(){
   const col=isCol(),rev=S.dir.endsWith('reverse'),wr=S.wrap==='wrap-reverse';
-  const s=scr.style;s.flexDirection=S.dir;s.flexWrap=S.wrap;s.justifyContent=S.jc;s.alignItems=S.ai;s.alignContent=S.ac;s.gap=S.gap+'px';
+  const s=scr.style;s.display=S.display;s.flexDirection=S.dir;s.flexWrap=S.wrap;s.justifyContent=S.jc;s.alignItems=S.ai;s.alignContent=S.ac;s.gap=S.gap+'px';
   rig.classList.toggle('col',col);clampSZ();rig.style.width=SZ.w+'px';rig.style.height=SZ.h+'px';
   axM.className='ax m '+(col?'v':'h')+(rev?' rev':'');
-  axC.className='ax c '+(col?'h':'v')+(wr?' rev':'');
+  axC.className='ax c '+(col?'h':'v')+(wr?' rev':'');axM.hidden=axC.hidden=S.display!=='flex';
   scr.innerHTML=items.map((it,i)=>`<div class="it${tab==='i'&&i===sel?' sel':''}" data-i="${i}" style="${itemCss(it,col)};background:${COL[it.id%8]};font-size:${it.t?13:FS[it.id%8]}px">${it.t||it.id+1}</div>`).join('');
   [...scr.children].forEach((el,i)=>{const it=items[i],w=el.offsetWidth,hh=el.offsetHeight;let t='';
     if((it.maxW!==null&&w>=it.maxW-.6)||(it.maxH!==null&&hh>=it.maxH-.6))t='max';
@@ -311,9 +354,9 @@ function paint(){
   $('#szl').textContent=rig.offsetWidth+' × '+rig.offsetHeight+' px';
   const mT=col?(rev?'aşağıdan yukarıya':'yukarıdan aşağıya'):(rev?'sağdan sola':'soldan sağa');
   const cT=col?(wr?'sağdan sola':'soldan sağa'):(wr?'aşağıdan yukarıya':'yukarıdan aşağıya');
-  $('#now').innerHTML=`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+(tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğin gibi row ile column arasında geçince iki yön de yer değiştirir. justify yine ana ekseni, align yine çapraz ekseni yönetir.</p>');
+  $('#now').innerHTML=S.display==='flex'?`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+(tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğin gibi row ile column arasında geçince iki yön de yer değiştirir. justify yine ana ekseni, align yine çapraz ekseni yönetir.</p>'):'<p>Kapsayıcıda <b>display:flex</b> henüz yok. Çocuklar normal akışta alt alta dizilir.</p><p>Adım adım oluşturucuda display:flex seçildiğinde çocukların ana eksende nasıl sıralandığını göreceksin.</p>';
   const ln=(k,v,d)=>`<div class="ln${d?' dim':''}${hit===k?' hit':''}"><span class="k">${k}</span>: <span class="v">${v}</span>;</div>`;
-  let c='<div>.container {</div>'+ln('display','flex',1)+['dir','wrap','jc','ai','ac'].map(k=>ln(P[k],S[k],S[k]===DEF[k])).join('')+ln('gap',S.gap+'px',S.gap===DEF.gap)+'<div>}</div>';
+  let c='<div>.container {</div>'+ln('display',S.display,S.display===DEF.display)+['dir','wrap','jc','ai','ac'].map(k=>ln(P[k],S[k],S[k]===DEF[k])).join('')+ln('gap',S.gap+'px',S.gap===DEF.gap)+'<div>}</div>';
   items.forEach((it,i)=>{
     const base=itemCss(it,col).split(';').filter(Boolean).map(rule=>{const colon=rule.indexOf(':');return [rule.slice(0,colon),rule.slice(colon+1)]});
     c+=`<div>/* Çocuk ${i+1} */</div><div>.it:nth-child(${i+1}) {</div>`;
@@ -341,14 +384,19 @@ const endDrag=()=>{drag=null;rig.classList.remove('drag')};
 window.addEventListener('resize',()=>{paint();sync()});document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
 
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-k],[data-ik],[data-acc],[data-fl],[data-tpl],[data-sw],[data-tab],[data-act],[data-pre],.it');
+  if(e.target===guide){closeGuide();return}
+  const t=e.target.closest('[data-k],[data-ik],[data-acc],[data-fl],[data-tpl],[data-sw],[data-tab],[data-act],[data-mission],[data-guide-close],[data-guide-prev],[data-guide-next],[data-guide-menu],.it');
   if(!t)return;const d=t.dataset;
-  if(d.k){const was=isCol();S[d.k]=d.v;hit=P[d.k];if(was!==isCol())spin(1);render()}
+  if(d.mission){startMission(d.mission)}
+  else if(d.guideClose!==undefined){closeGuide()}
+  else if(d.guideMenu!==undefined){openGuideMenu()}
+  else if(d.guidePrev!==undefined){if(guideRun&&guideRun.step>0){guideRun.step--;showMissionStep()}}
+  else if(d.guideNext!==undefined){if(guideRun){const m=MISSIONS.find(x=>x.id===guideRun.id);if(guideRun.step<m.steps.length-1){guideRun.step++;showMissionStep()}else closeGuide()}}
+  else if(d.k){const was=isCol();S[d.k]=d.v;hit=P[d.k];if(was!==isCol())spin(1);render()}
   else if(d.acc){open[tab]=open[tab]===d.acc?null:d.acc;render()}
   else if(d.ik){items[sel].self=d.v;hit='align-self';render()}
   else if(d.sw!==undefined){sel=+d.sw;hit='';render()}
   else if(d.tab){tab=d.tab;hit='';render()}
-  else if(d.pre){load(...PRE[d.pre])}
   else if(t.classList.contains('it')){sel=+d.i;tab='i';hit='';render()}
   else if(d.act==='add'){if(items.length<12){items.push(tpl&&TPL[tpl].gen?mkS(TPL[tpl].gen(items.length)):mk());sel=items.length-1}render()}
   else if(d.act==='dellast'){if(items.length>1){items.pop();sel=Math.min(sel,items.length-1)}render()}
@@ -358,7 +406,8 @@ document.addEventListener('click',e=>{
   else if(d.tpl){loadTpl(d.tpl)}
   else if(d.act==='del'){if(items.length>1){items.splice(sel,1);sel=Math.min(sel,items.length-1)}render()}
   else if(d.act==='basis'){const it=items[sel];it.fx=null;it.b=it.b===null?100:null;hit='flex-basis';render()}
-  else if(d.act==='reset'){load()}
+  else if(d.act==='guide'){openGuideMenu()}
+  else if(d.act==='reset'){closeGuide();load()}
   else if(d.act==='copy'){try{navigator.clipboard.writeText($('#cd').innerText);$('#cp').textContent='Kopyalandı';setTimeout(()=>$('#cp').textContent='Kopyala',1400)}catch(_){}}
 });
 document.addEventListener('input',e=>{
@@ -367,7 +416,7 @@ document.addEventListener('input',e=>{
   else if(t.dataset.lm){const k=t.dataset.lm;items[sel][k]=+t.value;hit=P[k];$('#lo-'+k).textContent=t.value+'px';const v=$('#v-lim');if(v)v.textContent=limSum(items[sel]);paint()}
   else if(t.dataset.i){const k=t.dataset.i;items[sel].fx=null;items[sel][k]=+t.value;hit=P[k];$('#v-'+k).textContent=k==='b'?t.value+'px':t.value;const fe=$('#v-fl');if(fe){const q=items[sel],m=flMatch(q);fe.textContent=m?m.value:flTxt(q)}paint()}
 });
-$('#pre').innerHTML=Object.keys(PRE).map(n=>`<button data-pre="${n}">${n}</button>`).join('')+'<button data-act="reset">Sıfırla</button>';
+$('#pre').innerHTML='<button class="primary" data-act="guide">Adım adım oluştur</button><button data-act="reset">Sıfırla</button>';
 load();
 </script>
 </body>
