@@ -289,7 +289,17 @@ function paint(){
   $('#now').innerHTML=`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+(tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğin gibi row ile column arasında geçince iki yön de yer değiştirir. justify yine ana ekseni, align yine çapraz ekseni yönetir.</p>');
   const ln=(k,v,d)=>`<div class="ln${d?' dim':''}${hit===k?' hit':''}"><span class="k">${k}</span>: <span class="v">${v}</span>;</div>`;
   let c='<div>.container {</div>'+ln('display','flex',1)+['dir','wrap','jc','ai','ac'].map(k=>ln(P[k],S[k],S[k]===DEF[k])).join('')+ln('gap',S.gap+'px',S.gap===DEF.gap)+'<div>}</div>';
-  {const it=items[sel];c+=`<div>.item:nth-child(${sel+1}) {</div>`+ln('flex',flTxt(it),it.g===0&&it.s===1&&it.b===null)+ln('flex-grow',it.g,!it.g)+ln('flex-shrink',it.s,it.s===1)+ln('flex-basis',it.b===null?'auto':it.b+'px',it.b===null)+ln('align-self',it.self,it.self==='auto')+ln('order',it.o,!it.o)+['maxW','minW','maxH','minH'].map(k=>it[k]===null?'':ln(P[k],it[k]+'px')).join('')+'<div>}</div>'}
+  items.forEach((it,i)=>{
+    const base=itCss(it,col).split(';').filter(Boolean).map(rule=>rule.split(/:(.*)/s));
+    c+=`<div>/* Çocuk ${i+1} */</div><div>.it:nth-child(${i+1}) {</div>`;
+    base.forEach(([property,value])=>{
+      const isDefault=property==='order'?!it.o:property==='flex'?(it.g===0&&it.s===1&&it.b===null):property==='align-self'?it.self==='auto':false;
+      c+=ln(property,value,isDefault);
+    });
+    c+=ln('flex-grow',it.g,!it.g)+ln('flex-shrink',it.s,it.s===1)+ln('flex-basis',it.b===null?'auto':it.b+'px',it.b===null)
+      +ln('background-color',COL[it.id%COL.length])+ln('font-size',(it.t?13:FS[it.id%FS.length])+'px')+ln('color','#14183A',1)
+      +'<div>}</div>';
+  });
   const ce=$('#cd');if(ce)ce.innerHTML=c;
 }
 function render(){ctl();paint()}
