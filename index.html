@@ -34,12 +34,6 @@ h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}
 .lr output{font:500 12px "DM Mono",monospace;color:var(--mut)}
 .lr .lt{font-size:11px;color:var(--mut);margin-left:6px}
 .addrow{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}.addrow span{margin-left:auto;color:var(--mut);font-size:12.5px}
-.tcs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.tc{display:grid;gap:3px;justify-items:start;text-align:left;border:1.5px solid transparent;background:var(--chip);border-radius:14px;padding:8px}
-.tc:hover{border-color:var(--ln)}.tc.on{border-color:var(--m);background:var(--mb)}
-.tc .tp{justify-self:center;display:flex;box-sizing:border-box;background:var(--scr);border-radius:6px;overflow:hidden;border:1px solid var(--ln);margin-bottom:4px}
-.tc .tp i{display:block;border-radius:2px}
-.tc b{font-size:12.5px}.tc small{font-size:11.5px;color:var(--mut);line-height:1.3;font-family:inherit}
 @media(max-width:900px){body{height:auto;min-height:100dvh;overflow:auto}.wrap{display:flex;flex-direction:column;gap:12px;min-height:0}.left{flex:none}.stage{flex:none!important;height:min(48dvh,560px);min-height:300px}.pn{height:min(68dvh,700px);min-height:480px}.now p+p{display:block}:root{--L:min(560px,calc(100vw - 110px),calc(44dvh - 120px))}}
 .stage{background:var(--pn);background-image:radial-gradient(var(--ln) 1.2px,transparent 1.3px);background-size:22px 22px;border-radius:28px;padding:64px 28px 40px 64px;flex:1;min-height:0;display:grid;place-items:center}
 .rig{position:relative;width:calc(var(--L)*var(--sx,1));height:calc(var(--L)*.5625*var(--sy,1))}
@@ -83,7 +77,7 @@ h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}
 @keyframes hit{from{background:rgba(143,152,255,.35)}}
 .cd button{position:absolute;right:12px;top:12px;border:1px solid #3a4170;background:transparent;color:#DCE1FF;border-radius:10px;padding:3px 10px;font-size:12px}
 .pn{background:var(--pn);border-radius:28px;padding:14px;display:flex;flex-direction:column;min-height:0}.pb{flex:1;min-height:0;overflow-y:auto;margin:10px -6px 0;padding:0 6px 4px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);background:var(--chip);border-radius:14px;padding:4px;gap:4px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--chip);border-radius:14px;padding:4px;gap:4px}
 .tabs button{border:0;background:transparent;border-radius:11px;padding:8px 2px;font-size:13px;font-weight:700}
 .tabs button.on{background:var(--pn);box-shadow:0 1px 4px rgba(20,25,70,.15)}
 .g{margin-top:8px;border:1.5px solid var(--ln);border-radius:16px;overflow:hidden}.g.open{border-color:var(--a)}.ah{width:100%;display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:11px 14px;text-align:left}.ah .val{margin-left:auto;font:500 12px "DM Mono",monospace;color:var(--a);background:var(--ab);padding:2px 8px;border-radius:8px}.cv{display:inline-block;transition:transform .2s;color:var(--mut)}.g.open .cv{transform:rotate(180deg)}.gb{padding:2px 14px 14px}.gb .sl{margin-top:4px}
@@ -110,7 +104,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--a,var(--m));out
 .sw.on{box-shadow:0 0 0 2px var(--pn),0 0 0 4px var(--ink)}
 .sws .ad{border:1.5px dashed var(--mut);background:transparent;color:var(--mut)}
 .guide-backdrop{position:fixed;z-index:30;inset:0;display:none;place-items:stretch end;padding:16px;background:linear-gradient(90deg,transparent 48%,rgba(8,12,35,.12));pointer-events:none}.guide-backdrop.open{display:grid}.guide-panel{pointer-events:auto;width:min(440px,100%);height:100%;max-height:calc(100dvh - 32px);overflow:auto;background:var(--pn);border:1px solid var(--ln);border-radius:24px;padding:20px;box-shadow:0 20px 70px rgba(12,18,48,.3)}.guide-head{display:flex;align-items:flex-start;gap:10px}.guide-head h2{font-size:21px;line-height:1.2;margin:0}.guide-head p,.guide-copy{margin:8px 0 0;color:var(--mut);font-size:13px}.guide-close{margin-left:auto;border:0;background:var(--chip);border-radius:50%;width:34px;height:34px;flex:none;font-size:20px}.mission-list{display:grid;gap:8px;margin-top:16px}.mission-card{display:grid;gap:4px;text-align:left;padding:13px;border:1.5px solid var(--ln);border-radius:15px;background:var(--chip)}.mission-card:hover{border-color:var(--m)}.mission-card b{font-size:14px}.mission-card span{font-size:12px;color:var(--mut)}.guide-progress{height:6px;border-radius:99px;background:var(--chip);overflow:hidden;margin:18px 0 12px}.guide-progress i{display:block;height:100%;background:var(--m);border-radius:inherit;transition:width .2s}.guide-step{font-weight:800;font-size:17px;margin:0}.guide-actions{display:flex;gap:8px;align-items:center;margin-top:18px}.guide-actions .pill:last-child{margin-left:auto}.guide-count{font:500 11px "DM Mono",monospace;color:var(--mut);margin-right:auto}.guide-panel .d{min-height:0}.flex-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.flex-option{justify-items:start;text-align:left;padding:9px;gap:4px;white-space:normal}.flex-option strong{font:700 12px Figtree,sans-serif}.flex-option code{font:500 11px "DM Mono",monospace}.flex-option small{font:500 10px/1.35 "DM Mono",monospace;color:var(--mut)}.flex-option span{font:400 11px/1.35 Figtree,sans-serif;color:var(--mut)}
-@media(max-width:640px){.guide-backdrop{padding:8px;place-items:end center}.guide-panel{width:100%;height:auto;max-height:76dvh;border-radius:20px;padding:16px}.guide-head h2{font-size:19px}body{height:auto;min-height:100dvh;overflow:auto}.top{padding:10px 14px 0;align-items:flex-start;flex-direction:column;gap:8px}.top p{display:none}h1{font-size:20px}.pre{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 0 3px}.pre button{white-space:nowrap;padding:4px 10px}.wrap{display:flex;flex-direction:column;padding:8px 12px 12px;gap:10px;min-height:0}.left{flex:none}.stage{padding:44px 12px 34px 48px;height:min(48dvh,440px);min-height:280px;flex:none!important;border-radius:20px}.now{margin-top:8px;padding:12px 14px}.now p+p{display:block}.pn{height:min(72dvh,760px);min-height:560px;border-radius:20px}.ax b{display:none}.ax.v{left:-30px}.ax.h{top:-30px}.ax{font-size:11px}.tabs button{font-size:12px}}
+.guide-panel.editor-panel{padding:0;overflow:hidden;display:flex;flex-direction:column;background:#1e1e1e;border-color:#333;box-shadow:0 22px 70px rgba(0,0,0,.48);color:#d4d4d4}.editor-topbar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#252526;border-bottom:1px solid #333}.editor-dots{display:flex;gap:5px}.editor-dots i{width:9px;height:9px;border-radius:50%;background:#5c5c5c}.editor-topbar strong{font:500 12px "DM Mono",monospace;color:#ddd}.editor-topbar .guide-close{margin-left:auto;background:#333;color:#ddd}.editor-meta{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#252526;border-bottom:1px solid #333}.editor-file{font:500 12px "DM Mono",monospace;color:#9cdcfe}.editor-step-count{margin-left:auto;font:11px "DM Mono",monospace;color:#aaa}.editor-progress{height:2px;background:#333}.editor-progress i{display:block;height:100%;background:#569cd6;transition:width .2s}.editor-code-wrap{flex:1;min-height:0;overflow:auto;background:#1e1e1e;padding:10px 0 22px}.editor-comment{padding:4px 18px 6px 54px;color:#6a9955;font:12px/1.7 "DM Mono",monospace}.mission-code{counter-reset:editorline;padding:0 0 12px;font:12px/1.8 "DM Mono",monospace}.mission-code>div{min-height:22px;white-space:pre;padding-right:12px}.mission-code>div:not(.ln){padding-left:54px;color:#d4d4d4}.mission-code>.ln{position:relative;padding-left:54px;color:#d4d4d4;transition:background .25s}.mission-code>.ln::before{counter-increment:editorline;content:counter(editorline);position:absolute;left:0;width:42px;padding-right:10px;text-align:right;color:#858585}.mission-code>.ln.new{background:rgba(86,156,214,.19);box-shadow:inset 3px 0 #569cd6;animation:code-reveal 1.35s ease-out}.mission-code>.ln.dim{color:#777}.mission-code .k{color:#9cdcfe}.mission-code .v{color:#ce9178}.mission-actions{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#252526;border-top:1px solid #333}.mission-actions .pill{border-color:#4b4b4b;background:#333;color:#ddd}.mission-actions .pill.on{border-color:#569cd6;background:#264f78;color:#fff}.mission-actions .mission-spacer{flex:1}.mission-actions .guide-count{color:#aaa;margin:0}.mission-actions .pill:disabled{opacity:.45;cursor:default}@keyframes code-reveal{0%{background:rgba(86,156,214,.42)}100%{background:rgba(86,156,214,.19)}}
+@media(max-width:640px){.guide-backdrop{padding:8px;place-items:end center}.guide-panel{width:100%;height:auto;max-height:76dvh;border-radius:20px;padding:16px}.guide-panel.editor-panel{height:76dvh;max-height:76dvh;border-radius:20px;padding:0}.guide-head h2{font-size:19px}body{height:auto;min-height:100dvh;overflow:auto}.top{padding:10px 14px 0;align-items:flex-start;flex-direction:column;gap:8px}.top p{display:none}h1{font-size:20px}.pre{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 0 3px}.pre button{white-space:nowrap;padding:4px 10px}.wrap{display:flex;flex-direction:column;padding:8px 12px 12px;gap:10px;min-height:0}.left{flex:none}.stage{padding:44px 12px 34px 48px;height:min(48dvh,440px);min-height:280px;flex:none!important;border-radius:20px}.now{margin-top:8px;padding:12px 14px}.now p+p{display:block}.pn{height:min(72dvh,760px);min-height:560px;border-radius:20px}.ax b{display:none}.ax.v{left:-30px}.ax.h{top:-30px}.ax{font-size:11px}.tabs button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.dev.spin,.cd .ln.hit{animation:none}}
 </style>
 </head>
@@ -271,23 +266,46 @@ const asymSteps=[
  {title:'Asimetrik vurguyu ekle',text:'Öne çıkan A ve D fotoğrafları 150px basis ve grow:2 alır. Diğerleri 100px ve grow:1 kalır.',S:{display:'flex',wrap:'wrap',jc:'flex-start',ai:'flex-start',ac:'flex-start',gap:10},items:asymBase.map((x,i)=>({...x,g:i===0||i===3?2:1,b:i===0||i===3?150:100})),size:[480,270]}
 ];
 const MISSIONS=[
- {id:'photo',name:'Fotoğraf galerisi',summary:'6 öğe, responsive satırlar ve grow/shrink denemesi',steps:photoSteps},
+ {id:'photo',name:'Simetrik fotoğraf galerisi',summary:'6 eş kutu, responsive satırlar ve grow/shrink denemesi',steps:photoSteps},
  {id:'categories',name:'Kategori kutuları',summary:'Wrap, ortalama ve eşit büyüyen kutular',steps:categorySteps},
  {id:'asym',name:'Asimetrik foto galeri',summary:'Büyük featured fotoğraflar ve farklı basis değerleri',steps:asymSteps}
 ];
+const TEMPLATE_MISSION={sim:'photo',kat:'categories',asim:'asym'};
+function makeTemplateMission(key){
+ const T=TPL[key],id='template-'+key,base=T.items.map(x=>({...x,g:0,s:1,b:null,fx:null,minW:null,maxW:null,minH:null,maxH:null}));
+ const first={display:'block',dir:'row',wrap:'nowrap',jc:'flex-start',ai:'stretch',ac:'stretch',gap:0};
+ const flex={display:'flex',dir:T.S.dir||'row',wrap:'nowrap',jc:'flex-start',ai:'stretch',ac:'stretch',gap:8};
+ const arranged={...flex,...T.S,display:'flex'};
+ const full=T.items.map(x=>({...x}));
+ const sz=T.sz;
+ return {id,name:T.name,summary:T.d,steps:[
+  {title:'Çocukları yerleştir',text:`${T.items.length} çocuk nesnesi oluşturuldu. Kapsayıcı henüz display:flex değil; elemanlar normal akışta alt alta görünür.`,S:first,items:base,size:sz},
+  {title:'Kapsayıcıda display:flex seç',text:'Flex düzeni açılınca çocuklar ana eksende yan yana gelir. Şimdilik yön ve hizalama varsayılan durumda.',S:flex,items:base,size:sz},
+  {title:'Diziliş ve hizalamayı ayarla',text:`${T.d}. Bu adımda şablonun yön, sarma, hizalama ve gap ayarları uygulanıyor.`,S:arranged,items:base,size:sz},
+  {title:'Çocukların flex değerlerini uygula',text:`${T.tip} Şablondaki flex-grow, flex-shrink, flex-basis ve min/max sınırlarının ekrandaki etkisini incele.`,S:arranged,items:full,size:sz}
+ ]};
+}
+for(const key of Object.keys(TPL)){
+ if(TEMPLATE_MISSION[key])continue;
+ MISSIONS.push(makeTemplateMission(key));
+}
 function openGuideMenu(){
   guideRun=null;guide.classList.add('open');guide.setAttribute('aria-hidden','false');
   guide.innerHTML=`<section class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="guide-head"><div><h2 id="guide-title">Adım adım oluşturucu</h2><p>Bir hedef seç. Yapıyı her adımda hazır olarak gör; İleri ile sonraki işlemin etkisine geç.</p></div><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="mission-list">${MISSIONS.map(m=>`<button class="mission-card" data-mission="${m.id}"><b>${m.name}</b><span>${m.summary}</span></button>`).join('')}</div></section>`;
 }
 function closeGuide(){guideRun=null;guide.classList.remove('open');guide.setAttribute('aria-hidden','true');guide.innerHTML=''}
-function startMission(id){guideRun={id,step:0};showMissionStep()}
+function startMission(id){guideRun={id,step:0,rowsByStep:[]};showMissionStep()}
 function showMissionStep(){
   const m=MISSIONS.find(x=>x.id===guideRun?.id);if(!m)return;
-  const step=m.steps[guideRun.step];S={...DEF,...step.S};uid=0;items=step.items.map(x=>mkS(x));sel=step.sel||0;hit='';tab='i';tpl=null;flAll=false;SZ.w=step.size[0];SZ.h=step.size[1];render();
+  const stepIndex=guideRun.step,step=m.steps[stepIndex];S={...DEF,...step.S};uid=0;items=step.items.map(x=>mkS(x));sel=step.sel||0;hit='';tab='k';tpl=null;flAll=false;SZ.w=step.size[0];SZ.h=step.size[1];render();
+  const codeRoot=$('#cd'),codeRows=[...codeRoot.querySelectorAll('.ln')],before=guideRun.rowsByStep[stepIndex-1]||[],available=new Map();
+  before.forEach(line=>available.set(line,(available.get(line)||0)+1));
+  const currentRows=codeRows.map(row=>row.textContent.trim());
+  codeRows.forEach((row,i)=>{const line=currentRows[i],left=available.get(line)||0;if(left)available.set(line,left-1);else if(stepIndex>0){row.classList.remove('dim');row.classList.add('new')}});
+  guideRun.rowsByStep[stepIndex]=currentRows;
   const count=m.steps.length,progress=Math.round((guideRun.step+1)/count*100),last=guideRun.step===count-1;
-  guide.innerHTML=`<section class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="guide-head"><div><h2 id="guide-title">${m.name}</h2><p>${m.summary}</p></div><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="guide-progress" aria-label="Adım ${guideRun.step+1} / ${count}"><i style="width:${progress}%"></i></div><p class="guide-count">Adım ${guideRun.step+1} / ${count}</p><h3 class="guide-step">${step.title}</h3><p class="guide-copy">${step.text}</p><p class="d">Bu adım simülasyonda uygulandı. Soldaki ekranda sonucu, Çocuklar sekmesinde değerleri izle.</p><div class="guide-actions"><button class="pill" data-guide-menu>Görev seç</button><button class="pill" data-guide-prev ${guideRun.step===0?'disabled':''}>Geri</button><button class="pill on" data-guide-next>${last?'Görevi tamamla':'İleri'}</button></div></section>`;
+  guide.innerHTML=`<section class="guide-panel editor-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="editor-topbar"><span class="editor-dots"><i></i><i></i><i></i></span><strong>Flexbox Atölyesi</strong><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="editor-meta"><span class="editor-file">▧ ${m.name} · index.css</span><span class="editor-step-count">${stepIndex+1} / ${count}</span></div><div class="editor-progress"><i style="width:${progress}%"></i></div><div class="editor-code-wrap"><div class="editor-comment">/* Adım ${stepIndex+1}: ${step.title} */</div><div class="mission-code">${codeRoot.innerHTML}</div></div><footer class="mission-actions"><button class="pill" data-guide-menu>Görevler</button><button class="pill" data-guide-prev ${stepIndex===0?'disabled':''}>Geri</button><span class="mission-spacer"></span><span class="guide-count">${m.name}</span><button class="pill on" data-guide-next>${last?'Tamamla':'İleri'}</button></footer></section>`;
 }
-function loadTpl(k){const T=TPL[k],was=isCol();S={...DEF,...T.S};uid=0;items=T.items.map(x=>mkS(x));sel=0;hit='';tab='c';tpl=k;SZ.w=T.sz[0];SZ.h=T.sz[1];if(was!==isCol())spin();render()}
 function itemCss(it,col,k=1){
   const px=v=>+(v*k).toFixed(2)+'px',n=v=>v!==null;
   let c=`order:${it.o};flex:${flTxt(it)};align-self:${it.self};`;
@@ -300,12 +318,6 @@ function itemCss(it,col,k=1){
   }
   return c;
 }
-function tplCard(k){
-  const T=TPL[k],P0={...DEF,...T.S},c=P0.dir.startsWith('column'),z=Math.min(150/T.sz[0],76/T.sz[1]);
-  const st=`width:${T.sz[0]*z}px;height:${T.sz[1]*z}px;flex-direction:${P0.dir};flex-wrap:${P0.wrap};justify-content:${P0.jc};align-items:${P0.ai};align-content:${P0.ac};gap:${P0.gap*z}px;padding:${12*z}px`;
-  const its=T.items.map((x,i)=>`<i style="${itemCss({id:i,g:0,s:1,b:null,self:'auto',o:0,...LIM,...x},c,z)};background:${COL[i%8]}"></i>`).join('');
-  return `<button class="tc${tpl===k?' on':''}" data-tpl="${k}"><span class="tp" style="${st}">${its}</span><b>${T.name}</b><small>${T.d}</small></button>`;
-}
 function limBody(it,col){
   const R0=[['maxW','max-width',120,!col],['minW','min-width',60,!col],['maxH','max-height',90,col],['minH','min-height',40,col]].sort((a,b)=>b[3]-a[3]);
   return R0.map(([k,n,d,m])=>`<div class="lr ${m?'m':'c'}"><span><code>${n}</code><span class="lt">${m?'ana eksen':'çapraz'}</span></span><output id="lo-${k}">${it[k]===null?'yok':it[k]+'px'}</output><button class="pill${it[k]===null?' on':''}" data-act="lim" data-key="${k}">yok</button><input type="range" data-lm="${k}" min="0" max="400" step="4" value="${it[k]===null?d:it[k]}" ${it[k]===null?'disabled':''} aria-label="${n}"></div>`).join('')
@@ -316,7 +328,7 @@ function ctl(){
   const mA=col?(rev?'dikey ↑':'dikey ↓'):(rev?'yatay ←':'yatay →');
   const cA=col?(wr?'yatay ←':'yatay →'):(wr?'dikey ↑':'dikey ↓');
   const old=pn.querySelector('.pb'),top=old&&lastTab===tab?old.scrollTop:0;lastTab=tab;
-  let h=`<div class="tabs">${[['c','Kapsayıcı'],['i','Çocuklar'],['t','Şablonlar'],['k','Kod']].map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div><div class="pb">`;
+  let h=`<div class="tabs">${[['c','Kapsayıcı'],['i','Çocuklar'],['k','Kod']].map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div><div class="pb">`;
   if(tab==='c'){
     h+=A('size','ekran boyutu','gn','',Math.round(SZ.w)+' × '+Math.round(SZ.h)+' px',sizeBody())+G('dir','flex-direction','gn','',S.dir)+G('jc','justify-content','gm',mA,S.jc)+G('ai','align-items','gc',cA,S.ai)+G('wrap','flex-wrap','gn','',S.wrap)
       +G('ac','align-content','gc',cA,S.ac,'data-k',S.wrap==='nowrap'?'Yalnızca flex-wrap açıkken ve birden fazla satır varken görünür. Önce wrap seç.':'')
@@ -331,12 +343,10 @@ function ctl(){
       +A('lim','min / max','gm','',limSum(it),limBody(it,col))
       +G('self','align-self','gc',cA,it.self,'data-ik')
       +SL('o','order',it.o,-3,3,'Dizilim sırası. Küçük değer önce gelir.');
-  }else if(tab==='t'){
-    h+=`<p class="d" style="min-height:0;margin-top:12px">Bir şablon seç, sonra Kapsayıcı ve Çocuklar sekmelerinden ayarlarını değiştir.</p><div class="addrow"><button class="pill" data-act="add">+ Çocuk ekle</button><button class="pill" data-act="dellast">− Sonuncuyu çıkar</button><span>${items.length} çocuk</span></div><div class="tcs">${Object.keys(TPL).map(tplCard).join('')}</div>`;
   }else h+='<div class="cd"><button data-act="copy" id="cp">Kopyala</button><div id="cd"></div></div>';
   h+='</div>';
   const a=document.activeElement;let ak=null;
-  if(a&&a.dataset){const d=a.dataset;if(d.k)ak=`[data-k="${d.k}"][data-v="${d.v}"]`;else if(d.ik)ak=`[data-ik="${d.ik}"][data-v="${d.v}"]`;else if(d.acc)ak=`[data-acc="${d.acc}"]`;else if(d.fl!==undefined)ak=`[data-fl="${d.fl}"]`;else if(d.tpl)ak=`[data-tpl="${d.tpl}"]`}
+  if(a&&a.dataset){const d=a.dataset;if(d.k)ak=`[data-k="${d.k}"][data-v="${d.v}"]`;else if(d.ik)ak=`[data-ik="${d.ik}"][data-v="${d.v}"]`;else if(d.acc)ak=`[data-acc="${d.acc}"]`;else if(d.fl!==undefined)ak=`[data-fl="${d.fl}"]`}
   pn.innerHTML=h;pn.querySelector('.pb').scrollTop=top;
   if(ak){const n=pn.querySelector(ak);n&&n.focus()}
 }
@@ -385,7 +395,7 @@ window.addEventListener('resize',()=>{paint();sync()});document.addEventListener
 
 document.addEventListener('click',e=>{
   if(e.target===guide){closeGuide();return}
-  const t=e.target.closest('[data-k],[data-ik],[data-acc],[data-fl],[data-tpl],[data-sw],[data-tab],[data-act],[data-mission],[data-guide-close],[data-guide-prev],[data-guide-next],[data-guide-menu],.it');
+  const t=e.target.closest('[data-k],[data-ik],[data-acc],[data-fl],[data-sw],[data-tab],[data-act],[data-mission],[data-guide-close],[data-guide-prev],[data-guide-next],[data-guide-menu],.it');
   if(!t)return;const d=t.dataset;
   if(d.mission){startMission(d.mission)}
   else if(d.guideClose!==undefined){closeGuide()}
@@ -403,7 +413,6 @@ document.addEventListener('click',e=>{
   else if(d.act==='flall'){flAll=!flAll;render()}
   else if(d.act==='lim'){const it=items[sel],k=d.key,df={maxW:120,minW:60,maxH:90,minH:40};it[k]=it[k]===null?df[k]:null;hit=P[k];render()}
   else if(d.fl!==undefined){const f=FL.find(x=>x.id===d.fl);if(f)(flAll?items:[items[sel]]).forEach(x=>{x.g=f.g;x.s=f.s;x.b=f.b;x.fx=f.id});hit='flex';render()}
-  else if(d.tpl){loadTpl(d.tpl)}
   else if(d.act==='del'){if(items.length>1){items.splice(sel,1);sel=Math.min(sel,items.length-1)}render()}
   else if(d.act==='basis'){const it=items[sel];it.fx=null;it.b=it.b===null?100:null;hit='flex-basis';render()}
   else if(d.act==='guide'){openGuideMenu()}
