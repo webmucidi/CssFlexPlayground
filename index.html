@@ -476,7 +476,7 @@ function ctl(){
   const mA=col?(rev?'dikey ↑':'dikey ↓'):(rev?'yatay ←':'yatay →');
   const cA=col?(wr?'yatay ←':'yatay →'):(wr?'dikey ↑':'dikey ↓');
   const old=pn.querySelector('.pb'),top=old&&lastTab===tab?old.scrollTop:0;lastTab=tab;
-  let h=`<button class="panel-resize" id="panelResize" role="slider" tabindex="0" aria-label="Sağ panel genişliği" aria-orientation="horizontal" aria-valuemin="380" aria-valuemax="${Math.max(380,Math.min(innerWidth*.65,innerWidth-500))}" title="Paneli sola sürükleyerek genişlet"><span></span></button>${quizRun.active?'':`<div class="tabs">${[['c','Kapsayıcı'],['i','Çocuklar'],['k','Kod']].map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>`}<div class="pb">
+  let h=`<button class="panel-resize" id="panelResize" role="slider" tabindex="0" aria-label="Sağ panel genişliği" aria-orientation="horizontal" aria-valuemin="380" aria-valuemax="${Math.max(380,Math.min(innerWidth*.65,innerWidth-500))}" title="Paneli sola sürükleyerek genişlet"><span></span></button>${quizRun.active?'':`<div class="tabs">${[['c','Kapsayıcı'],['i','Çocuklar'],['k','Kod']].map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}">${n}</button>`).join('')}</div>`}<div class="pb">`;
   if(tab==='c'){
     h+=A('size','ekran boyutu','gn','',Math.round(SZ.w)+' × '+Math.round(SZ.h)+' px',sizeBody())+G('dir','flex-direction','gn','',S.dir)+G('jc','justify-content','gm',mA,S.jc)+G('ai','align-items','gc',cA,S.ai)+G('wrap','flex-wrap','gn','',S.wrap)
       +G('ac','align-content','gc',cA,S.ac,'data-k',S.wrap==='nowrap'?'Yalnızca flex-wrap açıkken ve birden fazla satır varken görünür. Önce wrap seç.':'')
