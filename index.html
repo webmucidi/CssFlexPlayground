@@ -67,8 +67,9 @@ h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}
 .ax.v i:last-child::after{bottom:-1px;left:-4px;border-width:8px 5px 0;border-top-color:var(--a)}
 .ax.v.rev{flex-direction:column-reverse}
 .ax.v.rev i:last-child::after{bottom:auto;top:-1px;border-width:0 5px 8px;border-top-color:transparent;border-bottom-color:var(--a)}
-.now{flex:none;margin-top:12px;background:var(--pn);border-radius:20px;padding:16px 20px}
+.now{flex:none;margin-top:12px;background:var(--pn);border-radius:20px;padding:16px 20px;transition:background .25s,border-color .25s,box-shadow .25s}
 .now p{margin:0}.now p+p{margin-top:6px;color:var(--mut);font-size:13px}
+.now.mission-active{border:1px solid var(--ln);border-left:4px solid var(--m);background:linear-gradient(120deg,var(--pn),var(--mb));box-shadow:0 8px 22px rgba(44,58,130,.1)}.mission-now-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mission-now-head strong{font-size:15px;letter-spacing:-.01em;color:var(--m)}.mission-now-stage{padding:3px 9px;border-radius:99px;background:var(--m);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}.now .mission-now-step{margin-top:6px;color:var(--ink);font-size:14px;font-weight:700}.now .mission-now-detail{margin-top:5px;color:var(--mut);font-size:13px;line-height:1.55}
 .tm,.tc{font:500 12.5px "DM Mono",monospace;padding:2px 8px;border-radius:8px;white-space:nowrap}
 .tm{background:var(--mb);color:var(--m)}.tc{background:var(--cb);color:var(--cr)}
 .cd{margin-top:16px;background:var(--bz);color:#DCE1FF;border-radius:20px;padding:16px 18px;font:13px/1.75 "DM Mono",monospace;position:relative}
@@ -295,6 +296,10 @@ function openGuideMenu(){
 }
 function closeGuide(){guideRun=null;guide.classList.remove('open');guide.setAttribute('aria-hidden','true');guide.innerHTML=''}
 function startMission(id){guideRun={id,step:0,rowsByStep:[]};showMissionStep()}
+function renderMissionNow(m,index,step,detail){
+ $('#now').classList.add('mission-active');
+ $('#now').innerHTML=`<div class="mission-now-head"><strong>${m.name}</strong><span class="mission-now-stage">Aşama ${index+1}</span></div><p class="mission-now-step">${step.title}</p><p class="mission-now-detail">${detail}</p>`;
+}
 function explainMissionRule(property,value){
  if(property==='display')return 'Flex açıldı; çocuklar ana eksende yan yana dizilir.';
  if(property==='flex-direction')return value==='column'?'Çocuklar dikey sıraya geçti.':'Çocuklar yatay sıraya geçti.';
@@ -324,7 +329,7 @@ function showMissionStep(){
   const explanations=stepIndex===0?['Önce kutuların boyutu ve rengi verildi. Flex henüz açık değil.']:[...new Set(addedRules.map(row=>explainMissionRule(row.querySelector('.k')?.textContent||'',row.querySelector('.v')?.textContent?.trim()||'')).filter(Boolean))];
   const footerText=explanations.slice(0,2).join(' ')+(explanations.length>2?' Diğer yeni kurallar maviyle vurgulandı.':'');
   guideRun.nowSummary=footerText||'Bu aşamada yeni CSS kuralı eklenmedi.';
-  $('#now').innerHTML=`<p><b>${m.name}</b> · Aşama ${stepIndex+1}: ${step.title}</p><p>${guideRun.nowSummary}</p>`;
+  renderMissionNow(m,stepIndex,step,guideRun.nowSummary);
   const count=m.steps.length,progress=Math.round((guideRun.step+1)/count*100),last=guideRun.step===count-1;
   const next=m.steps[stepIndex+1];
   guide.innerHTML=`<section class="guide-panel editor-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="editor-topbar"><span class="editor-dots"><i></i><i></i><i></i></span><strong>Flexbox Atölyesi</strong><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="editor-meta"><span class="editor-file">▧ ${m.name} · index.css</span><span class="editor-step-count">Aşama ${stepIndex+1} / ${count}</span></div><div class="editor-progress"><i style="width:${progress}%"></i></div><div class="editor-code-wrap"><div class="editor-comment title">/* ${step.title} */</div>${explanations.map(note=>`<div class="editor-comment">/* ${note} */</div>`).join('')}<div class="mission-code">${codeRoot.innerHTML}</div></div><footer class="mission-footer"><div class="mission-actions"><button class="pill" data-guide-menu>Görev listesi</button><button class="pill" data-guide-prev ${stepIndex===0?'disabled':''}>← Geri</button><span class="mission-spacer"></span><button class="pill on" data-guide-next aria-label="${last?'Görevi tamamla':`Sonraki aşamaya geç: ${next.title}`}">${last?'Görevi bitir':'İleri →'}</button></div></footer></section>`;
@@ -387,7 +392,8 @@ function paint(){
   $('#szl').textContent=rig.offsetWidth+' × '+rig.offsetHeight+' px';
   const mT=col?(rev?'aşağıdan yukarıya':'yukarıdan aşağıya'):(rev?'sağdan sola':'soldan sağa');
   const cT=col?(wr?'sağdan sola':'soldan sağa'):(wr?'aşağıdan yukarıya':'yukarıdan aşağıya');
-  $('#now').innerHTML=guideRun?.nowSummary?`<p><b>${MISSIONS.find(x=>x.id===guideRun.id)?.name}</b> · Aşama ${guideRun.step+1}</p><p>${guideRun.nowSummary}</p>`:S.display==='flex'?`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+(tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğin gibi row ile column arasında geçince iki yön de yer değiştirir. justify yine ana ekseni, align yine çapraz ekseni yönetir.</p>'):'<p>Kapsayıcıda <b>display:flex</b> henüz yok. Çocuklar normal akışta alt alta dizilir.</p><p>Adım adım oluşturucuda display:flex seçildiğinde çocukların ana eksende nasıl sıralandığını göreceksin.</p>';
+  if(guideRun?.nowSummary){const mission=MISSIONS.find(x=>x.id===guideRun.id);renderMissionNow(mission,guideRun.step,mission.steps[guideRun.step],guideRun.nowSummary)}
+  else{$('#now').classList.remove('mission-active');$('#now').innerHTML=S.display==='flex'?`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+(tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğin gibi row ile column arasında geçince iki yön de yer değiştirir. justify yine ana ekseni, align yine çapraz ekseni yönetir.</p>'):'<p>Kapsayıcıda <b>display:flex</b> henüz yok. Çocuklar normal akışta alt alta dizilir.</p><p>Adım adım oluşturucuda display:flex seçildiğinde çocukların ana eksende nasıl sıralandığını göreceksin.</p>'}
   const ln=(k,v,d)=>`<div class="ln${d?' dim':''}${hit===k?' hit':''}"><span class="k">${k}</span>: <span class="v">${v}</span>;</div>`;
   const missionStage=guideRun?guideRun.step:null;
   let c;
