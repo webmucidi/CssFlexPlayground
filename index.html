@@ -52,7 +52,7 @@ h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}
 .scr{height:100%;border-radius:20px;background:var(--scr);display:flex;padding:12px;overflow:hidden;position:relative}
 .it{position:relative;z-index:2;white-space:nowrap;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#14183A;cursor:pointer;line-height:1;user-select:none}
 .it.sel{box-shadow:0 0 0 3px var(--scr),0 0 0 6px var(--ink)}
-.align-active-badge{position:absolute;z-index:3;top:6px;right:6px;max-width:calc(100% - 12px);padding:4px 7px;border:1px solid var(--cr);border-radius:8px;background:var(--scr);color:var(--cr);opacity:.38;pointer-events:none;font:500 9px/1.2 "DM Mono",monospace;white-space:nowrap}
+.align-active-badge{position:absolute;z-index:3;top:6px;right:6px;max-width:calc(100% - 12px);padding:4px 7px;border:1px solid var(--cr);border-radius:8px;background:var(--scr);color:var(--cr);opacity:.38;pointer-events:none;font:500 9px/1.2 "DM Mono",monospace;white-space:nowrap}.flex-space-badge{position:absolute;z-index:3;top:6px;left:6px;max-width:calc(100% - 12px);padding:4px 7px;border:1px solid var(--m);border-radius:8px;background:var(--scr);color:var(--m);opacity:.48;pointer-events:none;font:500 9px/1.2 "DM Mono",monospace;white-space:nowrap}.flex-share{position:absolute;z-index:3;right:3px;bottom:3px;padding:2px 4px;border:1px solid rgba(30,38,80,.12);border-radius:5px;background:rgba(255,255,255,.84);color:#303858;font:500 9px/1.1 "DM Mono",monospace;pointer-events:none}
 .ax{position:absolute;display:flex;align-items:center;gap:8px;font-size:12px;line-height:1;color:var(--a);white-space:nowrap;pointer-events:none}
 .ax.m{--a:var(--m)}.ax.c{--a:var(--cr)}
 .ax b{font-weight:800;margin-right:4px}
@@ -508,6 +508,22 @@ function ctl(){
   pn.innerHTML=h;pn.querySelector('.pb').scrollTop=top;
   if(ak){const n=pn.querySelector(ak);n&&n.focus()}
 }
+function flexBasePixels(it,el,col,mainRoom){
+ if(it.b===null)return col?it.h:it.w;
+ if(typeof it.b==='number')return it.b;
+ const value=String(it.b).trim();if(value==='auto')return col?it.h:it.w;
+ if(value==='min-content'){
+  if(col)return parseFloat(getComputedStyle(el).lineHeight)||parseFloat(getComputedStyle(el).fontSize)||16;
+  const cs=getComputedStyle(el),canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  if(!ctx)return null;ctx.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;return ctx.measureText(el.textContent).width;
+ }
+ const n=parseFloat(value);if(!Number.isFinite(n))return null;
+ if(value.endsWith('%'))return mainRoom*n/100;
+ if(value.endsWith('rem'))return n*(parseFloat(getComputedStyle(document.documentElement).fontSize)||16);
+ if(value.endsWith('em'))return n*(parseFloat(getComputedStyle(el).fontSize)||16);
+ if(value.endsWith('px')||/^\d+(?:\.\d+)?$/.test(value))return n;
+ return null;
+}
 function paint(preserveCode=false){
   const col=isCol(),rev=S.dir.endsWith('reverse'),wr=S.wrap==='wrap-reverse';
   const s=scr.style;s.display=S.display;s.flexDirection=S.dir;s.flexWrap=S.wrap;s.justifyContent=S.jc;s.alignItems=S.ai;s.alignContent=S.ac;s.gap=S.gap+'px';s.backgroundColor=guideRun?.containerColor||screenColor;
@@ -519,9 +535,26 @@ function paint(preserveCode=false){
     if((it.maxW!==null&&w>=it.maxW-.6)||(it.maxH!==null&&hh>=it.maxH-.6))t='max';
     else if((it.minW!==null&&w<=it.minW+.6)||(it.minH!==null&&hh<=it.minH+.6))t='min';
     if(t){el.classList.add('lim');el.dataset.lim=t}});
-  const crossRects=[...scr.children].map(el=>{const r=el.getBoundingClientRect();return col?{a:r.left,b:r.right}:{a:r.top,b:r.bottom}}).sort((a,b)=>a.a-b.a),crossLines=[];
-  crossRects.forEach(r=>{const line=crossLines.find(x=>Math.min(x.b,r.b)-Math.max(x.a,r.a)>1);if(line){line.a=Math.min(line.a,r.a);line.b=Math.max(line.b,r.b)}else crossLines.push({...r})});
-  if(S.display==='flex')scr.insertAdjacentHTML('afterbegin',`<div class="align-active-badge" aria-hidden="true">${crossLines.length>1?'align-content':'align-items'} aktif</div>`);
+  const crossRects=[...scr.children].map((el,i)=>{const r=el.getBoundingClientRect();return{el,i,a:col?r.left:r.top,b:col?r.right:r.bottom,main:col?r.height:r.width}}).sort((a,b)=>a.a-b.a),crossLines=[];
+  crossRects.forEach(r=>{const line=crossLines.find(x=>Math.min(x.b,r.b)-Math.max(x.a,r.a)>1);if(line){line.a=Math.min(line.a,r.a);line.b=Math.max(line.b,r.b);line.items.push(r)}else crossLines.push({...r,items:[r]})});
+  if(S.display==='flex'){
+   const cs=getComputedStyle(scr),padMain=col?parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom):parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),padCross=col?parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight):parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+   const mainRoom=(col?scr.clientHeight:scr.clientWidth)-padMain,crossRoom=(col?scr.clientWidth:scr.clientHeight)-padCross,gap=parseFloat(col?cs.rowGap:cs.columnGap)||0,crossGap=parseFloat(col?cs.columnGap:cs.rowGap)||0;
+   const lineCrossBase=crossLines.reduce((sum,line)=>sum+Math.max(...line.items.map(x=>x.b-x.a)),0)+crossGap*Math.max(0,crossLines.length-1),crossFree=crossRoom-lineCrossBase;
+   const alignLabel=crossLines.length<2?'align-items aktif':crossFree>1?'align-content aktif':crossFree< -1?'align-content: alan yetmiyor':'align-content: boşluk yok';
+   scr.insertAdjacentHTML('afterbegin',`<div class="align-active-badge" aria-hidden="true">${alignLabel}</div>`);
+   let growSpace=0,shrinkSpace=0,looseSpace=0,overflowSpace=0,metricsOK=true;const deltas=[];
+   crossLines.forEach(line=>{
+    const base=line.items.map(x=>flexBasePixels(items[x.i],x.el,col,mainRoom));if(base.some(x=>x===null)){metricsOK=false;return}
+    const free=mainRoom-gap*Math.max(0,line.items.length-1)-base.reduce((a,b)=>a+b,0),grow=line.items.reduce((a,x)=>a+items[x.i].g,0),shrink=line.items.reduce((a,x,k)=>a+items[x.i].s*base[k],0);
+    const lineDeltas=line.items.map((x,k)=>x.main-base[k]),changed=lineDeltas.reduce((a,b)=>a+b,0);
+    if(free>1){if(grow>0){const shared=Math.max(0,Math.min(free,changed));growSpace+=shared;looseSpace+=Math.max(0,free-shared)}else looseSpace+=free}
+    else if(free< -1){if(shrink>0){const taken=Math.max(0,Math.min(-free,-changed));shrinkSpace+=taken;overflowSpace+=Math.max(0,-free-taken)}else overflowSpace+=-free}
+    line.items.forEach((x,k)=>{const delta=lineDeltas[k];if(Math.abs(delta)>2)deltas.push({el:x.el,delta})});
+   });
+   deltas.forEach(({el,delta})=>{const amount=Math.round(Math.abs(delta));if(amount)el.insertAdjacentHTML('beforeend',`<small class="flex-share" aria-label="Flex boyut değişimi ${amount} piksel">${delta>0?'+':'−'}${amount}px</small>`)});
+   if(metricsOK){const notes=[];if(growSpace>1)notes.push(`Paylaşılan boşluk +${Math.round(growSpace)}px`);if(shrinkSpace>1)notes.push(`Toplam küçülme ${Math.round(shrinkSpace)}px`);if(looseSpace>1)notes.push(`Kalan boşluk ${Math.round(looseSpace)}px`);if(overflowSpace>1)notes.push(`Taşan alan ${Math.round(overflowSpace)}px`);if(notes.length)scr.insertAdjacentHTML('afterbegin',`<div class="flex-space-badge" aria-hidden="true">${notes.join(' · ')}</div>`)}
+  }
   $('#szl').textContent=rig.offsetWidth+' × '+rig.offsetHeight+' px';
   const mT=col?(rev?'aşağıdan yukarıya':'yukarıdan aşağıya'):(rev?'sağdan sola':'soldan sağa');
   const cT=col?(wr?'sağdan sola':'soldan sağa'):(wr?'aşağıdan yukarıya':'yukarıdan aşağıya');
