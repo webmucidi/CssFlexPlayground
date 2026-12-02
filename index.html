@@ -191,18 +191,7 @@ const FL=[
  {id:'10em',label:'Tek değer · uzunluk',value:'10em',g:1,s:1,b:'10em',expanded:'1 1 10em',desc:'Önce 10em alan ister; sonra büyüme ve küçülmeye katılır.'},
  {id:'30%',label:'Tek değer · yüzde',value:'30%',g:1,s:1,b:'30%',expanded:'1 1 30%',desc:'Ana eksendeki kapsayıcı boyutunun yüzde 30’undan başlar.'},
  {id:'min-content',label:'Tek değer · içerik',value:'min-content',g:1,s:1,b:'min-content',expanded:'1 1 min-content',desc:'İçeriğin küçülebileceği en dar boyuttan başlar.'},
- {id:'1 30px',label:'İki değer · grow + basis',value:'1 30px',g:1,s:1,b:'30px',expanded:'1 1 30px',desc:'Büyüme oranı 1, başlangıç boyutu 30px; shrink varsayılanı 1.'},
- {id:'1 2',label:'İki değer · grow + shrink',value:'1 2',g:1,s:2,b:'0%',expanded:'1 2 0%',desc:'Büyüme oranı 1; daralırken oranı 2 olur.'},
- {id:'2 2',label:'İki değer · iki oran',value:'2 2',g:2,s:2,b:'0%',expanded:'2 2 0%',desc:'Büyüme 2, daralma 2; başlangıç boyutu 0% kabul edilir.'},
  {id:'1 1 100px',label:'100px basis · grow 1',value:'1 1 100px',g:1,s:1,b:'100px',expanded:'1 1 100px',desc:'Grow 1, shrink 1 ve 100px başlangıç boyutu.'},
- {id:'2 1 100px',label:'100px basis · grow 2',value:'2 1 100px',g:2,s:1,b:'100px',expanded:'2 1 100px',desc:'Aynı 100px başlangıç; grow oranı 1 yerine 2.'},
- {id:'4 1 100px',label:'100px basis · grow 4',value:'4 1 100px',g:4,s:1,b:'100px',expanded:'4 1 100px',desc:'Aynı 100px başlangıç; grow oranı 4 ile daha çok pay alır.'},
- {id:'1 2 100px',label:'100px basis · shrink 2',value:'1 2 100px',g:1,s:2,b:'100px',expanded:'1 2 100px',desc:'Aynı 100px başlangıç; daralırken shrink oranı 2.'},
- {id:'2 2 100px',label:'100px basis · grow/shrink 2',value:'2 2 100px',g:2,s:2,b:'100px',expanded:'2 2 100px',desc:'Aynı 100px başlangıç; grow ve shrink oranları 2.'},
- {id:'2 2 10%',label:'Üç değer · yüzde başlangıç',value:'2 2 10%',g:2,s:2,b:'10%',expanded:'2 2 10%',desc:'Grow 2, shrink 2; başlangıç boyutu kapsayıcının yüzde 10’u.'},
- {id:'inherit',label:'Kalıt',value:'inherit',g:0,s:1,b:null,expanded:'ebeveynin hesaplanan değeri',desc:'Ebeveynin hesaplanan flex değerini alır.'},
- {id:'revert-layer',label:'Önceki katman',value:'revert-layer',g:0,s:1,b:null,expanded:'önceki katman / varsayılan',desc:'Bu katmandaki flex tanımını geri alır; önceki katmana döner.'},
- {id:'unset',label:'Sıfırla',value:'unset',g:0,s:1,b:null,expanded:'0 1 auto',desc:'flex kalıtılmadığı için başlangıç değerlerine döner.'}
 ];
 const basisTxt=it=>it.b===null?'auto':typeof it.b==='number'?it.b+'px':it.b;
 const flTxt=it=>FL.find(f=>f.id===it.fx)?.value||`${it.g} ${it.s} ${basisTxt(it)}`;
