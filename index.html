@@ -291,7 +291,7 @@ function closeGuide(){guideRun=null;guide.classList.remove('open');guide.setAttr
 function startMission(id){guideRun={id,step:0,rowsByStep:[],overrides:{},originalValues:{}};showMissionStep()}
 function renderMissionNow(m,index,step,detail){
  $('#now').classList.add('mission-active');
- $('#now').innerHTML=`<div class="mission-now-head"><strong>${m.name}</strong><span class="mission-now-stage">Aşama ${index+1}</span></div><p class="mission-now-step">${step.title}</p><p class="mission-now-detail">${detail}</p>`;
+ $('#now').innerHTML=`<div class="mission-now-head"><strong>${m.name}</strong><span class="mission-now-stage">Aşama ${index+1}</span></div><p class="mission-now-step">${step.title}</p><p class="mission-now-detail">${detail}</p><p class="mission-now-detail"><b>align-items</b> satır içindeki çocukları, <b>align-content</b> birden fazla satırın tamamını çapraz eksende hizalar. Tek satır varsa align-content etkisizdir.</p>`;
 }
 function parseMissionCss(source){
  let selector='';const rules=[];
@@ -476,7 +476,7 @@ function paint(preserveCode=false){
   const mT=col?(rev?'aşağıdan yukarıya':'yukarıdan aşağıya'):(rev?'sağdan sola':'soldan sağa');
   const cT=col?(wr?'sağdan sola':'soldan sağa'):(wr?'aşağıdan yukarıya':'yukarıdan aşağıya');
   if(guideRun?.nowSummary){const mission=MISSIONS.find(x=>x.id===guideRun.id);renderMissionNow(mission,guideRun.step,mission.steps[guideRun.step],guideRun.nowSummary)}
-  else{$('#now').classList.remove('mission-active');$('#now').innerHTML=S.display==='flex'?`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+(tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğin gibi row ile column arasında geçince iki yön de yer değiştirir. justify yine ana ekseni, align yine çapraz ekseni yönetir.</p>'):'<p>Kapsayıcıda <b>display:flex</b> henüz yok. Çocuklar normal akışta alt alta dizilir.</p><p>Adım adım oluşturucuda display:flex seçildiğinde çocukların ana eksende nasıl sıralandığını göreceksin.</p>'}
+  else{const axisHint=tpl?`<p><b>${TPL[tpl].name}:</b> ${TPL[tpl].tip}</p>`:'<p>Telefonu çevirdiğinde ana ve çapraz eksen de yer değiştirir. justify ana ekseni, align çapraz ekseni yönetir.</p>';$('#now').classList.remove('mission-active');$('#now').innerHTML=S.display==='flex'?`<p>Ekran şu an <b>${col?'dikey':'yatay'}</b>. <span class="tm">justify-content</span> ${mT}, <span class="tc">align-items</span> ${cT} çalışır.</p>`+axisHint+'<p><b>align-items</b> çocukları her satırın içinde hizalar. <b>align-content</b> yalnızca birden fazla satır varsa satırların tamamını hizalar; tek satırda etkisi olmaz.</p>':'<p>Kapsayıcıda <b>display:flex</b> henüz yok. Çocuklar normal akışta alt alta dizilir.</p><p>Adım adım oluşturucuda display:flex seçildiğinde çocukların ana eksende nasıl sıralandığını göreceksin.</p>'}
   const ln=(k,v,d)=>`<div class="ln${d?' dim':''}${hit===k?' hit':''}"><span class="k">${k}</span>: <span class="v">${v}</span>;</div>`;
   const missionStage=guideRun?guideRun.step:null;
   let c;
