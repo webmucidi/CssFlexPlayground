@@ -408,7 +408,7 @@ function showMissionStep(){
   const codeRoot=$('#cd'),codeRows=[...codeRoot.querySelectorAll('.ln')],before=guideRun.rowsByStep[stepIndex-1]||[],available=new Map();
   before.forEach(line=>available.set(line,(available.get(line)||0)+1));
   const currentRows=codeRows.map(row=>row.textContent.trim());
-  codeRows.forEach((row,i)=>{const line=currentRows[i],left=available.get(line)||0;if(left)available.set(line,left-1);else{row.classList.remove('dim');row.classList.add('new')}});
+  codeRows.forEach((row,i)=>{const line=currentRows[i],left=available.get(line)||0;if(left)available.set(line,left-1);else if(stepIndex>0){row.classList.remove('dim');row.classList.add('new')}});
   let activeSelector='';[...codeRoot.children].forEach(node=>{const text=node.textContent.trim();if(node.classList.contains('ln'))node.dataset.selector=activeSelector;else if(text.endsWith('{'))activeSelector=text.slice(0,-1).trim();else if(text==='}')activeSelector=''});
   codeRows.forEach(row=>{row.setAttribute('contenteditable','true');row.setAttribute('spellcheck','false');row.setAttribute('aria-label','CSS kuralını düzenle')});
   codeRows.filter(row=>row.classList.contains('new')).forEach(row=>{
