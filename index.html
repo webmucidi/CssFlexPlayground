@@ -52,7 +52,7 @@ h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}
 .scr{height:100%;border-radius:20px;background:var(--scr);display:flex;padding:12px;overflow:hidden;position:relative}
 .it{position:relative;z-index:2;white-space:nowrap;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#14183A;cursor:pointer;line-height:1;user-select:none}
 .it.sel{box-shadow:0 0 0 3px var(--scr),0 0 0 6px var(--ink)}
-.cross-axis-guide{position:absolute;z-index:1;display:flex;align-items:center;gap:4px;color:var(--cr);opacity:.34;pointer-events:none;font:500 9px/1 "DM Mono",monospace;letter-spacing:.02em}.cross-axis-guide span{padding:3px 4px;border-radius:5px;background:color-mix(in srgb,var(--scr) 78%,transparent);white-space:nowrap}.cross-axis-guide i{position:relative;display:block;background:currentColor;flex:none}.cross-axis-guide.vertical{left:2px;top:8px;bottom:8px;flex-direction:column}.cross-axis-guide.vertical span{writing-mode:vertical-rl}.cross-axis-guide.vertical i{width:1.5px;flex:1}.cross-axis-guide.vertical i::after{content:"";position:absolute;left:-2.25px;bottom:-2px;width:6px;height:6px;background:currentColor;clip-path:polygon(0 0,100% 0,50% 100%)}.cross-axis-guide.vertical.reverse i::after{top:-2px;bottom:auto;transform:rotate(180deg)}.cross-axis-guide.horizontal{left:8px;right:8px;top:2px}.cross-axis-guide.horizontal i{height:1.5px;flex:1}.cross-axis-guide.horizontal i::after{content:"";position:absolute;right:-2px;top:-2.25px;width:6px;height:6px;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}.cross-axis-guide.horizontal.reverse i::after{left:-2px;right:auto;transform:rotate(180deg)}
+.align-active-badge{position:absolute;z-index:3;top:6px;right:6px;max-width:calc(100% - 12px);padding:4px 7px;border:1px solid var(--cr);border-radius:8px;background:var(--scr);color:var(--cr);opacity:.38;pointer-events:none;font:500 9px/1.2 "DM Mono",monospace;white-space:nowrap}
 .ax{position:absolute;display:flex;align-items:center;gap:8px;font-size:12px;line-height:1;color:var(--a);white-space:nowrap;pointer-events:none}
 .ax.m{--a:var(--m)}.ax.c{--a:var(--cr)}
 .ax b{font-weight:800;margin-right:4px}
@@ -521,7 +521,7 @@ function paint(preserveCode=false){
     if(t){el.classList.add('lim');el.dataset.lim=t}});
   const crossRects=[...scr.children].map(el=>{const r=el.getBoundingClientRect();return col?{a:r.left,b:r.right}:{a:r.top,b:r.bottom}}).sort((a,b)=>a.a-b.a),crossLines=[];
   crossRects.forEach(r=>{const line=crossLines.find(x=>Math.min(x.b,r.b)-Math.max(x.a,r.a)>1);if(line){line.a=Math.min(line.a,r.a);line.b=Math.max(line.b,r.b)}else crossLines.push({...r})});
-  if(S.display==='flex'&&S.wrap!=='nowrap'&&crossLines.length>1)scr.insertAdjacentHTML('afterbegin',`<div class="cross-axis-guide ${col?'horizontal':'vertical'}${wr?' reverse':''}" aria-hidden="true"><span>Çapraz eksen</span><i></i></div>`);
+  if(S.display==='flex')scr.insertAdjacentHTML('afterbegin',`<div class="align-active-badge" aria-hidden="true">${crossLines.length>1?'align-content':'align-items'} aktif</div>`);
   $('#szl').textContent=rig.offsetWidth+' × '+rig.offsetHeight+' px';
   const mT=col?(rev?'aşağıdan yukarıya':'yukarıdan aşağıya'):(rev?'sağdan sola':'soldan sağa');
   const cT=col?(wr?'sağdan sola':'soldan sağa'):(wr?'aşağıdan yukarıya':'yukarıdan aşağıya');
