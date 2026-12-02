@@ -35,7 +35,7 @@ h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}
 .lr .lt{font-size:11px;color:var(--mut);margin-left:6px}
 .addrow{display:flex;gap:6px;align-items:center;margin-top:10px;flex-wrap:wrap}.addrow span{margin-left:auto;color:var(--mut);font-size:12.5px}
 @media(max-width:900px){body{height:auto;min-height:100dvh;overflow:auto}.wrap{display:flex;flex-direction:column;gap:12px;min-height:0}.left{flex:none}.stage{flex:none!important;height:min(48dvh,560px);min-height:300px}.pn{height:min(68dvh,700px);min-height:480px}.now p+p{display:block}:root{--L:min(560px,calc(100vw - 110px),calc(44dvh - 120px))}}
-.stage{background:var(--pn);background-image:radial-gradient(var(--ln) 1.2px,transparent 1.3px);background-size:22px 22px;border-radius:28px;padding:64px 28px 40px 64px;flex:1;min-height:0;display:grid;place-items:center}
+.stage{background:var(--pn);background-image:radial-gradient(var(--ln) 1.2px,transparent 1.3px);background-size:22px 22px;border-radius:28px;padding:64px 28px 40px 64px;flex:1;min-height:0;display:grid;place-items:center;position:relative}
 .rig{position:relative;width:calc(var(--L)*var(--sx,1));height:calc(var(--L)*.5625*var(--sy,1))}
 .rig.col{width:calc(var(--L)*.5625*var(--sx,1));height:calc(var(--L)*var(--sy,1))}
 .gr{position:absolute;z-index:3;background:var(--pn);border:2px solid var(--ink);border-radius:99px;touch-action:none;opacity:.92}
@@ -52,7 +52,7 @@ h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}
 .scr{height:100%;border-radius:20px;background:var(--scr);display:flex;padding:12px;overflow:hidden;position:relative}
 .it{position:relative;z-index:2;white-space:nowrap;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#14183A;cursor:pointer;line-height:1;user-select:none}
 .it.sel{box-shadow:0 0 0 3px var(--scr),0 0 0 6px var(--ink)}
-.align-active-badge{position:absolute;z-index:3;top:6px;right:6px;max-width:calc(100% - 12px);padding:4px 7px;border:1px solid var(--cr);border-radius:8px;background:var(--scr);color:var(--cr);opacity:.38;pointer-events:none;font:500 9px/1.2 "DM Mono",monospace;white-space:nowrap}.flex-space-badge{position:absolute;z-index:3;top:6px;left:6px;max-width:calc(100% - 12px);padding:4px 7px;border:1px solid var(--m);border-radius:8px;background:var(--scr);color:var(--m);opacity:.48;pointer-events:none;font:500 9px/1.2 "DM Mono",monospace;white-space:nowrap}.flex-share{position:absolute;z-index:3;right:3px;bottom:3px;padding:2px 4px;border:1px solid rgba(30,38,80,.12);border-radius:5px;background:rgba(255,255,255,.84);color:#303858;font:500 9px/1.1 "DM Mono",monospace;pointer-events:none}
+.scene-notices{position:absolute;z-index:5;top:14px;left:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 28px);pointer-events:none}.scene-notice{max-width:100%;padding:4px 7px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);opacity:.58;font:500 9px/1.25 "DM Mono",monospace;white-space:normal}.scene-notice.align{border-color:var(--cr);color:var(--cr)}.scene-notice.space{border-color:var(--m);color:var(--m)}.flex-share{position:absolute;z-index:3;right:3px;bottom:3px;padding:2px 4px;border:1px solid rgba(30,38,80,.12);border-radius:5px;background:rgba(255,255,255,.84);color:#303858;font:500 9px/1.1 "DM Mono",monospace;pointer-events:none}
 .ax{position:absolute;display:flex;align-items:center;gap:8px;font-size:12px;line-height:1;color:var(--a);white-space:nowrap;pointer-events:none}
 .ax.m{--a:var(--m)}.ax.c{--a:var(--cr)}
 .ax b{font-weight:800;margin-right:4px}
@@ -124,6 +124,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--a,var(--m));out
 <main class="wrap">
   <section class="left">
     <div class="stage">
+      <div class="scene-notices" id="sceneNotices" aria-hidden="true"></div>
       <div class="rig" id="rig">
         <div class="ax m" id="axM"><i></i><span><b>Ana eksen</b>justify-content</span><i></i></div>
         <div class="ax c" id="axC"><i></i><span><b>Çapraz eksen</b>align-items</span><i></i></div>
@@ -525,6 +526,7 @@ function flexBasePixels(it,el,col,mainRoom){
  return null;
 }
 function paint(preserveCode=false){
+  const notices=[];
   const col=isCol(),rev=S.dir.endsWith('reverse'),wr=S.wrap==='wrap-reverse';
   const s=scr.style;s.display=S.display;s.flexDirection=S.dir;s.flexWrap=S.wrap;s.justifyContent=S.jc;s.alignItems=S.ai;s.alignContent=S.ac;s.gap=S.gap+'px';s.backgroundColor=guideRun?.containerColor||screenColor;
   rig.classList.toggle('col',col);clampSZ();rig.style.width=SZ.w+'px';rig.style.height=SZ.h+'px';
@@ -542,7 +544,7 @@ function paint(preserveCode=false){
    const mainRoom=(col?scr.clientHeight:scr.clientWidth)-padMain,crossRoom=(col?scr.clientWidth:scr.clientHeight)-padCross,gap=parseFloat(col?cs.rowGap:cs.columnGap)||0,crossGap=parseFloat(col?cs.columnGap:cs.rowGap)||0;
    const lineCrossBase=crossLines.reduce((sum,line)=>sum+Math.max(...line.items.map(x=>x.b-x.a)),0)+crossGap*Math.max(0,crossLines.length-1),crossFree=crossRoom-lineCrossBase;
    const alignLabel=crossLines.length<2?'align-items aktif':crossFree>1?'align-content aktif':crossFree< -1?'align-content: alan yetmiyor':'align-content: boşluk yok';
-   scr.insertAdjacentHTML('afterbegin',`<div class="align-active-badge" aria-hidden="true">${alignLabel}</div>`);
+   notices.push(`<span class="scene-notice align">${alignLabel}</span>`);
    let growSpace=0,shrinkSpace=0,looseSpace=0,overflowSpace=0,metricsOK=true;const deltas=[];
    crossLines.forEach(line=>{
     const base=line.items.map(x=>flexBasePixels(items[x.i],x.el,col,mainRoom));if(base.some(x=>x===null)){metricsOK=false;return}
@@ -553,8 +555,9 @@ function paint(preserveCode=false){
     line.items.forEach((x,k)=>{const delta=lineDeltas[k];if(Math.abs(delta)>2)deltas.push({el:x.el,delta})});
    });
    deltas.forEach(({el,delta})=>{const amount=Math.round(Math.abs(delta));if(amount)el.insertAdjacentHTML('beforeend',`<small class="flex-share" aria-label="Flex boyut değişimi ${amount} piksel">${delta>0?'+':'−'}${amount}px</small>`)});
-   if(metricsOK){const notes=[];if(growSpace>1)notes.push(`Paylaşılan boşluk +${Math.round(growSpace)}px`);if(shrinkSpace>1)notes.push(`Toplam küçülme ${Math.round(shrinkSpace)}px`);if(looseSpace>1)notes.push(`Kalan boşluk ${Math.round(looseSpace)}px`);if(overflowSpace>1)notes.push(`Taşan alan ${Math.round(overflowSpace)}px`);if(notes.length)scr.insertAdjacentHTML('afterbegin',`<div class="flex-space-badge" aria-hidden="true">${notes.join(' · ')}</div>`)}
+   if(metricsOK){const notes=[];if(growSpace>1)notes.push(`Paylaşılan boşluk +${Math.round(growSpace)}px`);if(shrinkSpace>1)notes.push(`Toplam küçülme ${Math.round(shrinkSpace)}px`);if(looseSpace>1)notes.push(`Kalan boşluk ${Math.round(looseSpace)}px`);if(overflowSpace>1)notes.push(`Taşan alan ${Math.round(overflowSpace)}px`);if(notes.length)notices.push(`<span class="scene-notice space">${notes.join(' · ')}</span>`)}
   }
+  $('#sceneNotices').innerHTML=notices.join('');
   $('#szl').textContent=rig.offsetWidth+' × '+rig.offsetHeight+' px';
   const mT=col?(rev?'aşağıdan yukarıya':'yukarıdan aşağıya'):(rev?'sağdan sola':'soldan sağa');
   const cT=col?(wr?'sağdan sola':'soldan sağa'):(wr?'aşağıdan yukarıya':'yukarıdan aşağıya');
