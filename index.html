@@ -52,10 +52,9 @@ h1{margin:0;font-size:24px;letter-spacing:-.02em;font-weight:800}
 .scr{height:100%;border-radius:20px;background:var(--scr);display:flex;padding:12px;overflow:hidden;position:relative}
 .it{position:relative;z-index:2;white-space:nowrap;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#14183A;cursor:pointer;line-height:1;user-select:none}
 .it.sel{box-shadow:0 0 0 3px var(--scr),0 0 0 6px var(--ink)}
-.scene-notices{position:absolute;z-index:5;top:14px;left:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 28px);pointer-events:none}.scene-notice{max-width:100%;padding:4px 7px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);opacity:.58;font:500 9px/1.25 "DM Mono",monospace;white-space:normal}.scene-notice.align{border-color:var(--cr);color:var(--cr)}.scene-notice.space{border-color:var(--m);color:var(--m)}.flex-share{position:absolute;z-index:3;right:3px;bottom:3px;padding:2px 4px;border:1px solid rgba(30,38,80,.12);border-radius:5px;background:rgba(255,255,255,.84);color:#303858;font:500 9px/1.1 "DM Mono",monospace;pointer-events:none}
+.scene-notices{position:absolute;z-index:5;top:14px;left:14px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 28px);pointer-events:none}.scene-notice{max-width:100%;padding:4px 7px;border:1px solid var(--ln);border-radius:8px;background:var(--pn);opacity:.58;font:500 9px/1.25 "DM Mono",monospace;white-space:normal}.scene-notice.align{border-color:var(--cr);color:var(--cr)}.scene-notice.axis-change{border-color:var(--ln);color:var(--ink);opacity:.48}.scene-notice.space{border-color:var(--m);color:var(--m)}.flex-share{position:absolute;z-index:3;right:3px;bottom:3px;padding:2px 4px;border:1px solid rgba(30,38,80,.12);border-radius:5px;background:rgba(255,255,255,.84);color:#303858;font:500 9px/1.1 "DM Mono",monospace;pointer-events:none}
 .ax{position:absolute;display:flex;align-items:center;gap:8px;font-size:12px;line-height:1;color:var(--a);white-space:nowrap;pointer-events:none}
 .ax.m{--a:var(--m)}.ax.c{--a:var(--cr)}
-.ax b{font-weight:800;margin-right:4px}
 .ax i{flex:1;position:relative;background:var(--a);border-radius:2px;opacity:.6}
 .ax i:last-child::after{content:"";position:absolute;border:0 solid transparent}
 .ax.h{top:-34px;left:0;right:0;height:22px}
@@ -143,8 +142,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--a,var(--m));out
     <div class="stage">
       <div class="scene-notices" id="sceneNotices" aria-hidden="true"></div>
       <div class="rig" id="rig">
-        <div class="ax m" id="axM"><i></i><span><b>Ana eksen</b>justify-content</span><i></i></div>
-        <div class="ax c" id="axC"><i></i><span><b>Çapraz eksen</b>align-items</span><i></i></div>
+        <div class="ax m" id="axM"><i></i><span>justify-content</span><i></i></div>
+        <div class="ax c" id="axC"><i></i><span id="alignProperty">align-items</span><i></i></div>
         <div class="dev" id="dev"><i class="notch"></i><div class="scr" id="scr"></div></div>
         <i class="gr gx" data-g="x" title="Genişliği değiştir"></i><i class="gr gy" data-g="y" title="Yüksekliği değiştir"></i><i class="gr gxy" data-g="xy" title="Boyutlandır"></i><div class="szl" id="szl"></div><i id="pr" style="position:absolute;visibility:hidden;width:var(--L);height:0"></i>
       </div>
@@ -169,7 +168,7 @@ jc:{'flex-start':'Çocuklar ana eksenin başına toplanır.',center:'Çocuklar a
 ai:{stretch:'Çapraz boyutu otomatik olan çocuklar çapraz eksende uzar.','flex-start':'Çocuklar çapraz eksenin başına yaslanır.',center:'Çocuklar çapraz eksende ortalanır.','flex-end':'Çocuklar çapraz eksenin sonuna yaslanır.',baseline:'Yazı taban çizgileri hizalanır. Sütunda flex-start gibi davranır.'},
 ac:{stretch:'Satırlar kalan çapraz alanı paylaşarak uzar.','flex-start':'Satırlar çapraz eksenin başında toplanır.',center:'Satırlar çapraz eksende ortalanır.','flex-end':'Satırlar çapraz eksenin sonunda toplanır.','space-between':'İlk ve son satır uçlara yaslanır, boşluk aralara dağılır.','space-around':'Her satırın çevresinde eşit boşluk kalır.'},
 self:{auto:'Kapsayıcıdaki align-items değeri geçerli olur.',stretch:'Bu çocuk çapraz eksende uzar.','flex-start':'Bu çocuk çapraz eksenin başına yaslanır.',center:'Bu çocuk çapraz eksende ortalanır.','flex-end':'Bu çocuk çapraz eksenin sonuna yaslanır.',baseline:'Bu çocuk yazı taban çizgisine göre hizalanır.'}};
-let S,items,sel=0,tab='c',hit='',uid=0,flAll=false,tpl=null,guideRun=null,guideMode=false,guideSavedTab=null,screenColor='#F7F8FD';const SZ={w:400,h:225};const guide=$('#guide');
+let S,items,sel=0,tab='c',hit='',uid=0,flAll=false,tpl=null,guideRun=null,guideMode=false,guideSavedTab=null,axisChangeHint=false,axisHintTimer=null,lastPaintedColumn=null,screenColor='#F7F8FD';const SZ={w:400,h:225};const guide=$('#guide');
 function maxDims(){const st=document.querySelector('.stage'),c=getComputedStyle(st);return{w:st.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),h:st.clientHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom)}}
 function clampSZ(){const m=maxDims();SZ.w=Math.max(110,Math.min(m.w,SZ.w));SZ.h=Math.max(90,Math.min(m.h,SZ.h))}
 const isCol=()=>S.dir.startsWith('column');
@@ -545,6 +544,8 @@ function flexBasePixels(it,el,col,mainRoom){
 function paint(preserveCode=false){
   const notices=[];
   const col=isCol(),rev=S.dir.endsWith('reverse'),wr=S.wrap==='wrap-reverse';
+  if(lastPaintedColumn!==null&&col!==lastPaintedColumn){axisChangeHint=true;clearTimeout(axisHintTimer);axisHintTimer=setTimeout(()=>{axisChangeHint=false;paint()},2400)}
+  lastPaintedColumn=col;
   const s=scr.style;s.display=S.display;s.flexDirection=S.dir;s.flexWrap=S.wrap;s.justifyContent=S.jc;s.alignItems=S.ai;s.alignContent=S.ac;s.gap=S.gap+'px';s.backgroundColor=guideRun?.containerColor||screenColor;
   rig.classList.toggle('col',col);clampSZ();rig.style.width=SZ.w+'px';rig.style.height=SZ.h+'px';
   axM.className='ax m '+(col?'v':'h')+(rev?' rev':'');
@@ -557,9 +558,11 @@ function paint(preserveCode=false){
   const crossRects=[...scr.children].map((el,i)=>{const r=el.getBoundingClientRect();return{el,i,a:col?r.left:r.top,b:col?r.right:r.bottom,main:col?r.height:r.width}}).sort((a,b)=>a.a-b.a),crossLines=[];
   crossRects.forEach(r=>{const line=crossLines.find(x=>Math.min(x.b,r.b)-Math.max(x.a,r.a)>1);if(line){line.a=Math.min(line.a,r.a);line.b=Math.max(line.b,r.b);line.items.push(r)}else crossLines.push({...r,items:[r]})});
   if(S.display==='flex'){
+   if(axisChangeHint)notices.push('<span class="scene-notice axis-change">Eksenler değişti: justify ve align yönleri yer değiştirdi.</span>');
    const cs=getComputedStyle(scr),padMain=col?parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom):parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),padCross=col?parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight):parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
    const mainRoom=(col?scr.clientHeight:scr.clientWidth)-padMain,crossRoom=(col?scr.clientWidth:scr.clientHeight)-padCross,gap=parseFloat(col?cs.rowGap:cs.columnGap)||0,crossGap=parseFloat(col?cs.columnGap:cs.rowGap)||0;
    const lineCrossBase=crossLines.reduce((sum,line)=>sum+Math.max(...line.items.map(x=>x.b-x.a)),0)+crossGap*Math.max(0,crossLines.length-1),crossFree=crossRoom-lineCrossBase;
+   const alignProperty=crossLines.length>1&&crossFree>1?'align-content':'align-items';$('#alignProperty').textContent=alignProperty;
    const alignLabel=crossLines.length<2?'align-items aktif':crossFree>1?'align-content aktif':crossFree< -1?'align-content: alan yetmiyor':'align-content: boşluk yok';
    notices.push(`<span class="scene-notice align">${alignLabel}</span>`);
    let growSpace=0,shrinkSpace=0,looseSpace=0,overflowSpace=0,metricsOK=true;const deltas=[];
