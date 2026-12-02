@@ -106,6 +106,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--a,var(--m));out
 .sws .ad{border:1.5px dashed var(--mut);background:transparent;color:var(--mut)}
 .guide-backdrop{position:fixed;z-index:30;inset:0;display:none;place-items:stretch end;padding:16px;background:linear-gradient(90deg,transparent 48%,rgba(8,12,35,.12));pointer-events:none}.guide-backdrop.open{display:grid}.guide-panel{pointer-events:auto;width:min(440px,100%);height:100%;max-height:calc(100dvh - 32px);overflow:auto;background:var(--pn);border:1px solid var(--ln);border-radius:24px;padding:20px;box-shadow:0 20px 70px rgba(12,18,48,.3)}.guide-head{display:flex;align-items:flex-start;gap:10px}.guide-head h2{font-size:21px;line-height:1.2;margin:0}.guide-head p,.guide-copy{margin:8px 0 0;color:var(--mut);font-size:13px}.guide-close{margin-left:auto;border:0;background:var(--chip);border-radius:50%;width:34px;height:34px;flex:none;font-size:20px}.mission-list{display:grid;gap:8px;margin-top:16px}.mission-card{display:grid;gap:4px;text-align:left;padding:13px;border:1.5px solid var(--ln);border-radius:15px;background:var(--chip)}.mission-card:hover{border-color:var(--m)}.mission-card b{font-size:14px}.mission-card span{font-size:12px;color:var(--mut)}.guide-progress{height:6px;border-radius:99px;background:var(--chip);overflow:hidden;margin:18px 0 12px}.guide-progress i{display:block;height:100%;background:var(--m);border-radius:inherit;transition:width .2s}.guide-step{font-weight:800;font-size:17px;margin:0}.guide-actions{display:flex;gap:8px;align-items:center;margin-top:18px}.guide-actions .pill:last-child{margin-left:auto}.guide-count{font:500 11px "DM Mono",monospace;color:var(--mut);margin-right:auto}.guide-panel .d{min-height:0}.flex-options{display:grid;grid-template-columns:1fr 1fr;gap:6px}.flex-option{justify-items:start;text-align:left;padding:9px;gap:4px;white-space:normal}.flex-option strong{font:700 12px Figtree,sans-serif}.flex-option code{font:500 11px "DM Mono",monospace}.flex-option small{font:500 10px/1.35 "DM Mono",monospace;color:var(--mut)}.flex-option span{font:400 11px/1.35 Figtree,sans-serif;color:var(--mut)}
 .guide-panel.editor-panel{padding:0;overflow:hidden;display:flex;flex-direction:column;background:#1e1e1e;border-color:#333;box-shadow:0 22px 70px rgba(0,0,0,.48);color:#d4d4d4}.editor-topbar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#252526;border-bottom:1px solid #333}.editor-dots{display:flex;gap:5px}.editor-dots i{width:9px;height:9px;border-radius:50%;background:#5c5c5c}.editor-topbar strong{font:500 12px "DM Mono",monospace;color:#ddd}.editor-topbar .guide-close{margin-left:auto;background:#333;color:#ddd}.editor-meta{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#252526;border-bottom:1px solid #333}.editor-file{font:500 12px "DM Mono",monospace;color:#9cdcfe}.editor-step-count{margin-left:auto;font:11px "DM Mono",monospace;color:#aaa}.editor-progress{height:2px;background:#333}.editor-progress i{display:block;height:100%;background:#569cd6;transition:width .2s}.editor-code-wrap{flex:1;min-height:0;overflow:auto;background:#1e1e1e;padding:10px 0 22px}.editor-comment{padding:2px 18px 2px 54px;color:#6a9955;font:11px/1.55 "DM Mono",monospace}.editor-comment.title{padding-top:4px;color:#858585}.mission-code{counter-reset:editorline;padding:0 0 12px;font:12px/1.8 "DM Mono",monospace}.mission-code>div{min-height:22px;white-space:pre;padding-right:12px}.mission-code>div:not(.ln){padding-left:54px;color:#d4d4d4}.mission-code>.ln{position:relative;padding-left:54px;color:#d4d4d4;transition:background .25s}.mission-code>.ln::before{counter-increment:editorline;content:counter(editorline);position:absolute;left:0;width:42px;padding-right:10px;text-align:right;color:#858585}.mission-code>.ln.new{background:rgba(86,156,214,.19);box-shadow:inset 3px 0 #569cd6;animation:code-reveal 1.35s ease-out}.mission-code>.ln.dim{color:#777}.mission-code .k{color:#9cdcfe}.mission-code .v{color:#ce9178}.mission-footer{padding:10px 14px;background:#252526;border-top:1px solid #333}.mission-actions{display:flex;align-items:center;gap:8px}.mission-actions .pill{border-color:#4b4b4b;background:#333;color:#ddd}.mission-actions .pill.on{border-color:#569cd6;background:#264f78;color:#fff}.mission-actions .mission-spacer{flex:1}.mission-actions .guide-count{color:#aaa;margin:0}.mission-actions .pill:disabled{opacity:.45;cursor:default}@keyframes code-reveal{0%{background:rgba(86,156,214,.42)}100%{background:rgba(86,156,214,.19)}}
+.mission-code[contenteditable=true]{outline:none;caret-color:#fff}.mission-code[contenteditable=true]:focus{box-shadow:inset 2px 0 #569cd6}.mission-code[contenteditable=true] .ln{cursor:text;border-radius:2px}.mission-code[contenteditable=true] .ln:hover{background:rgba(255,255,255,.04)}.mission-code .ln.invalid{background:rgba(244,71,71,.16);box-shadow:inset 3px 0 #f44747}.editor-inline-comment{padding-left:54px;color:#6a9955;font:11px/1.55 "DM Mono",monospace;white-space:pre}
 @media(max-width:640px){.guide-backdrop{padding:8px;place-items:end center}.guide-panel{width:100%;height:auto;max-height:76dvh;border-radius:20px;padding:16px}.guide-panel.editor-panel{height:76dvh;max-height:76dvh;border-radius:20px;padding:0}.guide-head h2{font-size:19px}body{height:auto;min-height:100dvh;overflow:auto}.top{padding:10px 14px 0;align-items:flex-start;flex-direction:column;gap:8px}.top p{display:none}h1{font-size:20px}.pre{width:100%;flex-wrap:nowrap;overflow-x:auto;padding:0 0 3px}.pre button{white-space:nowrap;padding:4px 10px}.wrap{display:flex;flex-direction:column;padding:8px 12px 12px;gap:10px;min-height:0}.left{flex:none}.stage{padding:44px 12px 34px 48px;height:min(48dvh,440px);min-height:280px;flex:none!important;border-radius:20px}.now{margin-top:8px;padding:12px 14px}.now p+p{display:block}.pn{height:min(72dvh,760px);min-height:560px;border-radius:20px}.ax b{display:none}.ax.v{left:-30px}.ax.h{top:-30px}.ax{font-size:11px}.tabs button{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.dev.spin,.cd .ln.hit{animation:none}}
 </style>
@@ -295,13 +296,90 @@ function openGuideMenu(){
   guide.innerHTML=`<section class="guide-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="guide-head"><div><h2 id="guide-title">Adım adım oluşturucu</h2><p>Bir hedef seç. Yapıyı her adımda hazır olarak gör; İleri ile sonraki işlemin etkisine geç.</p></div><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="mission-list">${MISSIONS.map(m=>`<button class="mission-card" data-mission="${m.id}"><b>${m.name}</b><span>${m.summary}</span></button>`).join('')}</div></section>`;
 }
 function closeGuide(){guideRun=null;guide.classList.remove('open');guide.setAttribute('aria-hidden','true');guide.innerHTML=''}
-function startMission(id){guideRun={id,step:0,rowsByStep:[]};showMissionStep()}
+function startMission(id){guideRun={id,step:0,rowsByStep:[],overrides:{},originalValues:{}};showMissionStep()}
 function renderMissionNow(m,index,step,detail){
  $('#now').classList.add('mission-active');
  $('#now').innerHTML=`<div class="mission-now-head"><strong>${m.name}</strong><span class="mission-now-stage">Aşama ${index+1}</span></div><p class="mission-now-step">${step.title}</p><p class="mission-now-detail">${detail}</p>`;
 }
+function parseMissionCss(source){
+ let selector='';const rules=[];
+ source.split(/\r?\n/).forEach(raw=>{
+  const line=raw.trim();if(!line||line.startsWith('/*'))return;
+  if(line.endsWith('{')){selector=line.slice(0,-1).trim();return}
+  if(line==='}'){selector='';return}
+  const match=line.match(/^([a-z-]+)\s*:\s*([^;{}]+?)\s*;?$/i);
+  if(match&&selector)rules.push({selector,property:match[1].toLowerCase(),value:match[2].trim()});
+ });
+ return rules;
+}
+function missionPixels(value){const match=String(value).trim().match(/^(-?(?:\d+\.?\d*|\.\d+))(px)?$/i);return match?+match[1]:null}
+function missionPropertySupported(selector,property){
+ const container=['width','height','background-color','display','flex-direction','flex-wrap','justify-content','align-items','align-content','gap'];
+ const child=['width','height','background-color','color','font-size','flex','flex-grow','flex-shrink','flex-basis','min-width','max-width','min-height','max-height','order','align-self'];
+ return selector==='.container'?container.includes(property):/^\.child:nth-child\(\d+\)$/.test(selector)&&child.includes(property);
+}
+function applyMissionValue(selector,property,value){
+ const num=missionPixels(value),container=selector==='.container';
+ if(container){
+  if(property==='width'&&num!==null){SZ.w=num;return true}
+  if(property==='height'&&num!==null){SZ.h=num;return true}
+  if(property==='background-color'&&CSS.supports(property,value)){guideRun.containerColor=value;return true}
+  if(property==='display'&&CSS.supports(property,value)){S.display=value;return true}
+  if(property==='flex-direction'&&CSS.supports(property,value)){S.dir=value;return true}
+  if(property==='flex-wrap'&&CSS.supports(property,value)){S.wrap=value;return true}
+  if(property==='justify-content'&&CSS.supports(property,value)){S.jc=value;return true}
+  if(property==='align-items'&&CSS.supports(property,value)){S.ai=value;return true}
+  if(property==='align-content'&&CSS.supports(property,value)){S.ac=value;return true}
+  if(property==='gap'&&num!==null){S.gap=num;return true}
+  return false;
+ }
+ const index=+(selector.match(/^\.child:nth-child\((\d+)\)$/)||[])[1]-1,it=items[index];if(!it)return false;
+ if(property==='width'&&num!==null){it.w=num;return true}
+ if(property==='height'&&num!==null){it.h=num;return true}
+ if(property==='background-color'&&CSS.supports(property,value)){it.color=value;return true}
+ if(property==='color'&&CSS.supports(property,value)){it.textColor=value;return true}
+ if(property==='font-size'&&CSS.supports(property,value)){if(num!==null){it.fontSize=num;return true}}
+ if(property==='flex-grow'&&Number.isFinite(+value)&&+value>=0){it.g=+value;it.fx=null;return true}
+ if(property==='flex-shrink'&&Number.isFinite(+value)&&+value>=0){it.s=+value;it.fx=null;return true}
+ if(property==='flex-basis'&&CSS.supports(property,value)){it.b=value==='auto'?null:missionPixels(value)!==null?missionPixels(value):value;it.fx=null;return true}
+ if(property==='flex'){
+  const option=FL.find(x=>x.value===value);if(option){it.g=option.g;it.s=option.s;it.b=option.b;it.fx=option.id;return true}
+  const parts=value.match(/^(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(.+)$/);if(parts){it.g=+parts[1];it.s=+parts[2];it.b=parts[3]==='auto'?null:missionPixels(parts[3])??parts[3];it.fx=null;return true}
+ }
+ const limits={'min-width':'minW','max-width':'maxW','min-height':'minH','max-height':'maxH'};
+ if(limits[property]&&(value==='none'||num!==null)){it[limits[property]]=value==='none'?null:num;return true}
+ if(property==='order'&&Number.isInteger(+value)){it.o=+value;return true}
+ if(property==='align-self'&&CSS.supports(property,value)){it.self=value;return true}
+ return false;
+}
+function restoreMissionModel(){
+ const mission=MISSIONS.find(x=>x.id===guideRun?.id),step=mission?.steps[guideRun.step];if(!step)return;
+ S={...DEF,...step.S};uid=0;items=step.items.map(x=>mkS(x));sel=step.sel||0;hit='';tab='k';tpl=null;flAll=false;SZ.w=step.size[0];SZ.h=step.size[1];guideRun.containerColor=null;
+ Object.entries(guideRun.overrides||{}).forEach(([key,value])=>{const [selector,property]=key.split('|');applyMissionValue(selector,property,value)});
+}
+function applyMissionEditor(editor){
+ if(!guideRun)return;
+ const rules=parseMissionCss(editor.innerText),base=new Map((guideRun.baseDeclarations||[]).map(x=>[`${x.selector}|${x.property}`,x.value])),current=new Map(rules.map(x=>[`${x.selector}|${x.property}`,x.value]));
+ guideRun.overrides=guideRun.overrides||{};guideRun.originalValues=guideRun.originalValues||{};
+ Object.keys(guideRun.overrides).forEach(key=>{if(!current.has(key)){delete guideRun.overrides[key];delete guideRun.originalValues[key]}});
+ rules.forEach(rule=>{
+  const key=`${rule.selector}|${rule.property}`;
+  if(!CSS.supports(rule.property,rule.value)||!applyMissionValue(rule.selector,rule.property,rule.value))return;
+  if(Object.hasOwn(guideRun.overrides,key)){
+   if(rule.value===guideRun.originalValues[key]){delete guideRun.overrides[key];delete guideRun.originalValues[key]}
+   else guideRun.overrides[key]=rule.value;
+  }else if(base.get(key)!==rule.value){guideRun.originalValues[key]=base.get(key)??null;guideRun.overrides[key]=rule.value}
+ });
+ restoreMissionModel();
+ Object.entries(guideRun.overrides).forEach(([key,value])=>{const [selector,property]=key.split('|');applyMissionValue(selector,property,value)});
+ paint();
+ guideRun.rowsByStep[guideRun.step]=[...$('#cd').querySelectorAll('.ln')].map(row=>row.textContent.trim());
+}
 function explainMissionRule(property,value){
- if(property==='display')return 'Flex açıldı; çocuklar ana eksende yan yana dizilir.';
+ if(property==='width')return `Genişliği ${value} yapar.`;
+ if(property==='height')return `Yüksekliği ${value} yapar.`;
+ if(property==='background-color')return 'Kutuya arka plan rengi verir.';
+ if(property==='display')return value==='flex'?'Flex açıldı; çocuklar ana eksende yan yana dizilir.':`Kapsayıcının display değeri ${value} oldu.`;
  if(property==='flex-direction')return value==='column'?'Çocuklar dikey sıraya geçti.':'Çocuklar yatay sıraya geçti.';
  if(property==='flex-wrap')return value==='wrap'?'Satıra sığmayan çocuklar alt satıra geçer.':'Çocuklar tek satırda kalır; alan yetmezse küçülürler.';
  if(property==='justify-content')return ({'flex-start':'Öğeleri ana eksenin başında toplar.','flex-end':'Öğeleri ana eksenin sonunda toplar.',center:'Öğeleri ana eksende ortalar.','space-between':'İlk ve son öğeyi uçlara koyup arayı eşit açar.','space-around':'Öğelerin çevresine eşit boşluk bırakır.','space-evenly':'Öğeler arasındaki boşluğu eşit dağıtır.'})[value]||`Öğeleri ana eksende ${value} hizalar.`;
@@ -319,11 +397,18 @@ function explainMissionRule(property,value){
 }
 function showMissionStep(){
   const m=MISSIONS.find(x=>x.id===guideRun?.id);if(!m)return;
-  const stepIndex=guideRun.step,step=m.steps[stepIndex];S={...DEF,...step.S};uid=0;items=step.items.map(x=>mkS(x));sel=step.sel||0;hit='';tab='k';tpl=null;flAll=false;SZ.w=step.size[0];SZ.h=step.size[1];render();
+  const stepIndex=guideRun.step,step=m.steps[stepIndex];restoreMissionModel();render();
   const codeRoot=$('#cd'),codeRows=[...codeRoot.querySelectorAll('.ln')],before=guideRun.rowsByStep[stepIndex-1]||[],available=new Map();
   before.forEach(line=>available.set(line,(available.get(line)||0)+1));
   const currentRows=codeRows.map(row=>row.textContent.trim());
-  codeRows.forEach((row,i)=>{const line=currentRows[i],left=available.get(line)||0;if(left)available.set(line,left-1);else if(stepIndex>0){row.classList.remove('dim');row.classList.add('new')}});
+  codeRows.forEach((row,i)=>{const line=currentRows[i],left=available.get(line)||0;if(left)available.set(line,left-1);else{row.classList.remove('dim');row.classList.add('new')}});
+  let activeSelector='';[...codeRoot.children].forEach(node=>{const text=node.textContent.trim();if(node.classList.contains('ln'))node.dataset.selector=activeSelector;else if(text.endsWith('{'))activeSelector=text.slice(0,-1).trim();else if(text==='}')activeSelector=''});
+  codeRows.forEach(row=>{row.setAttribute('contenteditable','true');row.setAttribute('spellcheck','false');row.setAttribute('aria-label','CSS kuralını düzenle')});
+  codeRows.filter(row=>row.classList.contains('new')).forEach(row=>{
+   const property=row.querySelector('.k')?.textContent||'',value=row.querySelector('.v')?.textContent?.trim()||'',note=explainMissionRule(property,value)||'Bu CSS kuralı düzenin görünümünü etkiler.';
+   row.insertAdjacentHTML('afterend',`<div class="editor-inline-comment" contenteditable="false">/* ${note} */</div>`);
+  });
+  guideRun.baseDeclarations=parseMissionCss(codeRoot.innerText);
   guideRun.rowsByStep[stepIndex]=currentRows;
   const addedRules=codeRows.filter(row=>row.classList.contains('new'));
   const explanations=stepIndex===0?['Önce kutuların boyutu ve rengi verildi. Flex henüz açık değil.']:[...new Set(addedRules.map(row=>explainMissionRule(row.querySelector('.k')?.textContent||'',row.querySelector('.v')?.textContent?.trim()||'')).filter(Boolean))];
@@ -332,7 +417,7 @@ function showMissionStep(){
   renderMissionNow(m,stepIndex,step,guideRun.nowSummary);
   const count=m.steps.length,progress=Math.round((guideRun.step+1)/count*100),last=guideRun.step===count-1;
   const next=m.steps[stepIndex+1];
-  guide.innerHTML=`<section class="guide-panel editor-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="editor-topbar"><span class="editor-dots"><i></i><i></i><i></i></span><strong>Flexbox Atölyesi</strong><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="editor-meta"><span class="editor-file">▧ ${m.name} · index.css</span><span class="editor-step-count">Aşama ${stepIndex+1} / ${count}</span></div><div class="editor-progress"><i style="width:${progress}%"></i></div><div class="editor-code-wrap"><div class="editor-comment title">/* ${step.title} */</div>${explanations.map(note=>`<div class="editor-comment">/* ${note} */</div>`).join('')}<div class="mission-code">${codeRoot.innerHTML}</div></div><footer class="mission-footer"><div class="mission-actions"><button class="pill" data-guide-menu>Görev listesi</button><button class="pill" data-guide-prev ${stepIndex===0?'disabled':''}>← Geri</button><span class="mission-spacer"></span><button class="pill on" data-guide-next aria-label="${last?'Görevi tamamla':`Sonraki aşamaya geç: ${next.title}`}">${last?'Görevi bitir':'İleri →'}</button></div></footer></section>`;
+  guide.innerHTML=`<section class="guide-panel editor-panel" role="dialog" aria-modal="true" aria-labelledby="guide-title"><header class="editor-topbar"><span class="editor-dots"><i></i><i></i><i></i></span><strong>Flexbox Atölyesi</strong><button class="guide-close" data-guide-close aria-label="Kapat">×</button></header><div class="editor-meta"><span class="editor-file">▧ ${m.name} · index.css</span><span class="editor-step-count">Aşama ${stepIndex+1} / ${count}</span></div><div class="editor-progress"><i style="width:${progress}%"></i></div><div class="editor-code-wrap"><div class="editor-comment title">/* ${step.title} */</div><div class="mission-code" contenteditable="true" spellcheck="false" role="textbox" aria-label="CSS kod editörü" aria-multiline="true">${codeRoot.innerHTML}</div></div><footer class="mission-footer"><div class="mission-actions"><button class="pill" data-guide-menu>Görev listesi</button><button class="pill" data-guide-prev ${stepIndex===0?'disabled':''}>← Geri</button><span class="mission-spacer"></span><button class="pill on" data-guide-next aria-label="${last?'Görevi tamamla':`Sonraki aşamaya geç: ${next.title}`}">${last?'Görevi bitir':'İleri →'}</button></div></footer></section>`;
 }
 function itemCss(it,col,k=1){
   const px=v=>+(v*k).toFixed(2)+'px',n=v=>v!==null;
@@ -380,11 +465,11 @@ function ctl(){
 }
 function paint(){
   const col=isCol(),rev=S.dir.endsWith('reverse'),wr=S.wrap==='wrap-reverse';
-  const s=scr.style;s.display=S.display;s.flexDirection=S.dir;s.flexWrap=S.wrap;s.justifyContent=S.jc;s.alignItems=S.ai;s.alignContent=S.ac;s.gap=S.gap+'px';
+  const s=scr.style;s.display=S.display;s.flexDirection=S.dir;s.flexWrap=S.wrap;s.justifyContent=S.jc;s.alignItems=S.ai;s.alignContent=S.ac;s.gap=S.gap+'px';s.backgroundColor=guideRun?.containerColor||'';
   rig.classList.toggle('col',col);clampSZ();rig.style.width=SZ.w+'px';rig.style.height=SZ.h+'px';
   axM.className='ax m '+(col?'v':'h')+(rev?' rev':'');
   axC.className='ax c '+(col?'h':'v')+(wr?' rev':'');axM.hidden=axC.hidden=S.display!=='flex';
-  scr.innerHTML=items.map((it,i)=>`<div class="it${tab==='i'&&i===sel?' sel':''}" data-i="${i}" style="${itemCss(it,col)};background:${COL[it.id%8]};font-size:${it.t?13:FS[it.id%8]}px">${it.t||it.id+1}</div>`).join('');
+  scr.innerHTML=items.map((it,i)=>`<div class="it${tab==='i'&&i===sel?' sel':''}" data-i="${i}" style="${itemCss(it,col)};background:${it.color||COL[it.id%8]};color:${it.textColor||'#14183A'};font-size:${it.fontSize|| (it.t?13:FS[it.id%8])}px">${it.t||it.id+1}</div>`).join('');
   [...scr.children].forEach((el,i)=>{const it=items[i],w=el.offsetWidth,hh=el.offsetHeight;let t='';
     if((it.maxW!==null&&w>=it.maxW-.6)||(it.maxH!==null&&hh>=it.maxH-.6))t='max';
     else if((it.minW!==null&&w<=it.minW+.6)||(it.minH!==null&&hh<=it.minH+.6))t='min';
@@ -398,11 +483,12 @@ function paint(){
   const missionStage=guideRun?guideRun.step:null;
   let c;
   if(missionStage!==null){
-    c='<div>.container {</div>'+ln('width',Math.round(SZ.w)+'px')+ln('height',Math.round(SZ.h)+'px')+ln('background-color','#F7F8FD')+'<div>}</div>';
-    if(missionStage>=1)c+='<div>.container {</div>'+ln('display','flex')+'<div>}</div>';
-    if(missionStage>=2)c+='<div>.container {</div>'+ln('flex-direction',S.dir)+ln('flex-wrap',S.wrap)+ln('justify-content',S.jc)+ln('align-items',S.ai)+ln('align-content',S.ac)+ln('gap',S.gap+'px')+'<div>}</div>';
+    c='<div>.container {</div>'+ln('width',Math.round(SZ.w)+'px')+ln('height',Math.round(SZ.h)+'px')+ln('background-color',guideRun.containerColor||'#F7F8FD')+'<div>}</div>';
+    if(missionStage>=1||S.display!=='block')c+='<div>.container {</div>'+ln('display',S.display)+'<div>}</div>';
+    if(missionStage>=2||S.dir!=='row'||S.wrap!=='nowrap'||S.jc!=='flex-start'||S.ai!=='stretch'||S.ac!=='stretch'||S.gap!==0)c+='<div>.container {</div>'+ln('flex-direction',S.dir)+ln('flex-wrap',S.wrap)+ln('justify-content',S.jc)+ln('align-items',S.ai)+ln('align-content',S.ac)+ln('gap',S.gap+'px')+'<div>}</div>';
     items.forEach((it,i)=>{
-      c+=`<div>.child:nth-child(${i+1}) {</div>`+ln('width',it.w+'px')+ln('height',it.h+'px')+ln('background-color',COL[it.id%COL.length]);
+      c+=`<div>.child:nth-child(${i+1}) {</div>`+ln('width',it.w+'px')+ln('height',it.h+'px')+ln('background-color',it.color||COL[it.id%COL.length]);
+      if(it.textColor)c+=ln('color',it.textColor);if(it.fontSize)c+=ln('font-size',it.fontSize+'px');
       if(it.g!==0||it.s!==1||it.b!==null)c+=ln('flex-grow',it.g,!it.g)+ln('flex-shrink',it.s,it.s===1)+ln('flex-basis',basisTxt(it),it.b===null);
       if(it.maxW!==null)c+=ln('max-width',it.maxW+'px');if(it.minW!==null)c+=ln('min-width',it.minW+'px');
       if(it.maxH!==null)c+=ln('max-height',it.maxH+'px');if(it.minH!==null)c+=ln('min-height',it.minH+'px');
@@ -465,7 +551,8 @@ document.addEventListener('click',e=>{
   else if(d.act==='copy'){try{navigator.clipboard.writeText($('#cd').innerText);$('#cp').textContent='Kopyalandı';setTimeout(()=>$('#cp').textContent='Kopyala',1400)}catch(_){}}
 });
 document.addEventListener('input',e=>{
-  const t=e.target;
+  const t=e.target,editor=t.closest?.('.mission-code[contenteditable="true"]');
+  if(editor){const row=t.closest?.('.ln');if(row){const match=row.innerText.trim().match(/^([a-z-]+)\s*:\s*([^;{}]+?)\s*;?$/i),prop=match?.[1].toLowerCase(),value=match?.[2].trim(),invalid=!!match&&(!CSS.supports(prop,value)||(row.dataset.selector&&!missionPropertySupported(row.dataset.selector,prop)));row.classList.toggle('invalid',invalid);const comment=row.nextElementSibling;if(match&&!invalid&&comment?.classList.contains('editor-inline-comment')){const note=explainMissionRule(prop,value);if(note)comment.textContent=`/* ${note} */`}}applyMissionEditor(editor);return}
   if(t.dataset.sz){const m=maxDims();if(t.dataset.sz==='x')SZ.w=m.w*t.value/100;else SZ.h=m.h*t.value/100;paint();sync()}else if(t.dataset.gap!==undefined){S.gap=+t.value;hit='gap';$('#v-gap').textContent=t.value+'px';paint()}
   else if(t.dataset.lm){const k=t.dataset.lm;items[sel][k]=+t.value;hit=P[k];$('#lo-'+k).textContent=t.value+'px';const v=$('#v-lim');if(v)v.textContent=limSum(items[sel]);paint()}
   else if(t.dataset.i){const k=t.dataset.i;items[sel].fx=null;items[sel][k]=+t.value;hit=P[k];$('#v-'+k).textContent=k==='b'?t.value+'px':t.value;const fe=$('#v-fl');if(fe){const q=items[sel],m=flMatch(q);fe.textContent=m?m.value:flTxt(q)}paint()}
